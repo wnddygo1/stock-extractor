@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="수급 종목 추출기">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102b58"/>
+      <stop offset="1" stop-color="#06122a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.3" r="0.5">
+      <stop offset="0" stop-color="#f6c453" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <g stroke="#8cbafa" stroke-width="8" stroke-linecap="round">
+    <line x1="96" y1="300" x2="96" y2="404"/>
+    <line x1="150" y1="256" x2="150" y2="372"/>
+    <line x1="202" y1="268" x2="202" y2="360"/>
+    <line x1="254" y1="212" x2="254" y2="334"/>
+  </g>
+  <g fill="#387ad6">
+    <rect x="80" y="318" width="32" height="70" rx="8"/>
+    <rect x="186" y="286" width="32" height="58" rx="8"/>
+  </g>
+  <g fill="#4a92ec">
+    <rect x="134" y="274" width="32" height="78" rx="8"/>
+    <rect x="238" y="232" width="32" height="84" rx="8"/>
+    <rect x="85" y="323" width="6" height="58" rx="3" fill="#ffffff" opacity="0.18"/>
+    <rect x="139" y="279" width="6" height="66" rx="3" fill="#ffffff" opacity="0.18"/>
+    <rect x="191" y="291" width="6" height="46" rx="3" fill="#ffffff" opacity="0.18"/>
+    <rect x="243" y="237" width="6" height="72" rx="3" fill="#ffffff" opacity="0.18"/>
+  </g>
+  <polyline points="66,410 126,330 186,348 246,260 308,238" fill="none" stroke="#facd60" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffe28c">
+    <circle cx="66" cy="410" r="10"/>
+    <circle cx="126" cy="330" r="10"/>
+    <circle cx="186" cy="348" r="10"/>
+    <circle cx="246" cy="260" r="10"/>
+    <circle cx="308" cy="238" r="10"/>
+  </g>
+  <polygon points="413,119 323,285 371,285 339,415 449,233 401,233 435,119" fill="#000000" opacity="0.28"/>
+  <polygon points="408,112 318,278 366,278 334,408 444,226 396,226 430,112" fill="#ffd15c" stroke="#ffecaa" stroke-width="6" stroke-linejoin="round"/>
+  <polyline points="404,130 338,262 372,262 352,350" fill="none" stroke="#fff8d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+</svg>

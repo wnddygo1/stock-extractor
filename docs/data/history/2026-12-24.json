@@ -1,0 +1,7463 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-12-28T07:44:40+09:00",
+ "baseDate": "2026-12-24",
+ "flowDate": "2026-12-24",
+ "source": "Naver Finance 공개 데이터 (m.stock.naver.com, stock.naver.com, fchart.stock.naver.com)",
+ "criteria": {
+  "flowWindow": 5,
+  "ichimoku": {
+   "tenkan": 9,
+   "kijun": 26,
+   "senkouB": 52,
+   "shift": 25
+  },
+  "turnoverThresholdEok": 2000,
+  "turnoverWindowDays": 260,
+  "weekly": "5주선>20주선 & 종가>20주선",
+  "monthly": "5월선>12월선 & 종가>12월선",
+  "top": "외국인·기관 5거래일 연속 동반 순매수(BOTH_5D) + 종가가 일목 구름대 위(돌파 포함)"
+ },
+ "market": {
+  "KOSPI": {
+   "name": "코스피",
+   "close": 5246.43,
+   "change": 22.99,
+   "changeRate": 0.44,
+   "direction": "RISING",
+   "status": "CLOSE",
+   "tradedAt": "2026-12-24T20:15:00+09:00"
+  },
+  "KOSDAQ": {
+   "name": "코스닥",
+   "close": 737.23,
+   "change": -3.3,
+   "changeRate": -0.45,
+   "direction": "FALLING",
+   "status": "CLOSE",
+   "tradedAt": "2026-12-24T20:15:00+09:00"
+  }
+ },
+ "news": [
+  {
+   "title": "올해 마지막 3거래일…美 금리·반도체 규제에 쏠린 눈 [주간 증시 전망]",
+   "press": "서울경제",
+   "url": "https://n.news.naver.com/mnews/article/011/0004696973",
+   "datetime": "2026-12-28T06:16:10+09:00"
+  },
+  {
+   "title": "외국인 코스피 비중 8개월來 최저…삼성전자는 17년 만에 최저 [이런국장 저런주식]",
+   "press": "서울경제",
+   "url": "https://n.news.naver.com/mnews/article/011/0004696972",
+   "datetime": "2026-12-28T06:02:17+09:00"
+  },
+  {
+   "title": "미래대응기금, 증시 하방은 받치겠지만… 외국인 빈자리 메우기엔 한계",
+   "press": "조선비즈",
+   "url": "https://n.news.naver.com/mnews/article/366/0001214199",
+   "datetime": "2026-12-28T06:01:33+09:00"
+  },
+  {
+   "title": "외인 소화력·삼전 배당에 달렸다… 연말증시 '수급 시험대'",
+   "press": "머니투데이",
+   "url": "https://n.news.naver.com/mnews/article/008/0005460588",
+   "datetime": "2026-12-28T03:44:00+09:00"
+  },
+  {
+   "title": "주가 급락에 유상증자 삐걱…코스닥 6곳 발행가 ‘반토막’ [이런국장 저런주식]",
+   "press": "서울경제",
+   "url": "https://n.news.naver.com/mnews/article/011/0004696909",
+   "datetime": "2026-12-27T17:43:13+09:00"
+  }
+ ],
+ "summary": {
+  "scanned": 253,
+  "flowPassed": 68,
+  "topCount": 1,
+  "chartFailed": 0,
+  "trendFailed": 0,
+  "shortHistory": 4,
+  "counts": {
+   "BOTH_5D": 2,
+   "F_5D": 16,
+   "O_5D": 38,
+   "DUAL_FLOW_5D": 29,
+   "aboveCloud": 37,
+   "high15": 0,
+   "turnover2000": 42
+  }
+ },
+ "notes": [
+  "네이버 금융 공개 데이터를 정리한 참고 자료이며 투자 추천이 아닙니다."
+ ],
+ "stocks": [
+  {
+   "code": "006120",
+   "name": "SK디스커버리",
+   "market": "KOSPI",
+   "close": 78600,
+   "change": 3600,
+   "changeRate": 4.8,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "BOTH_5D",
+   "grades": [
+    "BOTH_5D",
+    "F_5D",
+    "O_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 5,
+   "bothDays": 5,
+   "foreign5AmtEok": 73,
+   "organ5AmtEok": 35,
+   "foreign1AmtEok": 21,
+   "organ1AmtEok": 9,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 26555,
+     "oQty": 11482,
+     "fAmtEok": 21,
+     "oAmtEok": 9,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 32591,
+     "oQty": 5855,
+     "fAmtEok": 24,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 10065,
+     "oQty": 15106,
+     "fAmtEok": 8,
+     "oAmtEok": 12,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 6406,
+     "oQty": 9363,
+     "fAmtEok": 5,
+     "oAmtEok": 7,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 19965,
+     "oQty": 3665,
+     "fAmtEok": 15,
+     "oAmtEok": 3,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 65575,
+    "bottom": 62800,
+    "spanA": 65575,
+    "spanB": 62800,
+    "tenkan": 66450,
+    "kijun": 64700
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 193.8,
+    "todayEok": 78.7,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 67900,
+    "ma20": 61985,
+    "close": 78600,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 64160,
+    "ma12": 58092,
+    "close": 78600,
+    "bars": 36
+   },
+   "isTop": true,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/006120/total",
+   "badges": [
+    "외인·기관 5일 연속↑",
+    "구름대 위",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "035420",
+   "name": "NAVER",
+   "market": "KOSPI",
+   "close": 158800,
+   "change": 1400,
+   "changeRate": 0.89,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "BOTH_5D",
+   "grades": [
+    "BOTH_5D",
+    "F_5D",
+    "O_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 5,
+   "bothDays": 5,
+   "foreign5AmtEok": 417,
+   "organ5AmtEok": 425,
+   "foreign1AmtEok": 31,
+   "organ1AmtEok": 109,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 19608,
+     "oQty": 68620,
+     "fAmtEok": 31,
+     "oAmtEok": 109,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 17294,
+     "oQty": 81687,
+     "fAmtEok": 27,
+     "oAmtEok": 129,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 22942,
+     "oQty": 13655,
+     "fAmtEok": 36,
+     "oAmtEok": 21,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 144468,
+     "oQty": 61226,
+     "fAmtEok": 227,
+     "oAmtEok": 96,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 63983,
+     "oQty": 46611,
+     "fAmtEok": 96,
+     "oAmtEok": 70,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 192750,
+    "bottom": 182225,
+    "spanA": 182225,
+    "spanB": 192750,
+    "tenkan": 182500,
+    "kijun": 181950
+   },
+   "turnover": {
+    "count2000": 110,
+    "maxEok": 39383.5,
+    "todayEok": 894.9,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 159280,
+    "ma20": 185125,
+    "close": 158800,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 180900,
+    "ma12": 207292,
+    "close": 158800,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/035420/total",
+   "badges": [
+    "외인·기관 5일 연속↑",
+    "구름대 아래",
+    "2,000억↑ 110회"
+   ]
+  },
+  {
+   "code": "018880",
+   "name": "한온시스템",
+   "market": "KOSPI",
+   "close": 3860,
+   "change": -70,
+   "changeRate": -1.78,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 4,
+   "bothDays": 4,
+   "foreign5AmtEok": 97,
+   "organ5AmtEok": 76,
+   "foreign1AmtEok": 6,
+   "organ1AmtEok": 4,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 153941,
+     "oQty": 94940,
+     "fAmtEok": 6,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 1248230,
+     "oQty": 1533329,
+     "fAmtEok": 49,
+     "oAmtEok": 60,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 66937,
+     "oQty": -60868,
+     "fAmtEok": 2,
+     "oAmtEok": -2,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 726592,
+     "oQty": 221201,
+     "fAmtEok": 27,
+     "oAmtEok": 8,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 363806,
+     "oQty": 153435,
+     "fAmtEok": 13,
+     "oAmtEok": 6,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 3488,
+    "bottom": 3248,
+    "spanA": 3248,
+    "spanB": 3488,
+    "tenkan": 3025,
+    "kijun": 3470
+   },
+   "turnover": {
+    "count2000": 16,
+    "maxEok": 8780.0,
+    "todayEok": 193.4,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 3549,
+    "ma20": 3509,
+    "close": 3860,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 3513,
+    "ma12": 3852,
+    "close": 3860,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/018880/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 4/5일",
+    "구름대 위",
+    "2,000억↑ 16회",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "035720",
+   "name": "카카오",
+   "market": "KOSPI",
+   "close": 30850,
+   "change": 150,
+   "changeRate": 0.49,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 4,
+   "bothDays": 4,
+   "foreign5AmtEok": 282,
+   "organ5AmtEok": 129,
+   "foreign1AmtEok": 43,
+   "organ1AmtEok": 24,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 137933,
+     "oQty": 79016,
+     "fAmtEok": 43,
+     "oAmtEok": 24,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 138932,
+     "oQty": -12395,
+     "fAmtEok": 43,
+     "oAmtEok": -4,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 172646,
+     "oQty": 62699,
+     "fAmtEok": 52,
+     "oAmtEok": 19,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 401892,
+     "oQty": 88693,
+     "fAmtEok": 123,
+     "oAmtEok": 27,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 71073,
+     "oQty": 215473,
+     "fAmtEok": 21,
+     "oAmtEok": 63,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 32650,
+    "bottom": 31600,
+    "spanA": 31600,
+    "spanB": 32650,
+    "tenkan": 32350,
+    "kijun": 30850
+   },
+   "turnover": {
+    "count2000": 17,
+    "maxEok": 5905.3,
+    "todayEok": 280.6,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 30590,
+    "ma20": 32738,
+    "close": 30850,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 32330,
+    "ma12": 41029,
+    "close": 30850,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/035720/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 4/5일",
+    "구름대 아래",
+    "2,000억↑ 17회"
+   ]
+  },
+  {
+   "code": "0035S0",
+   "name": "빅웨이브로보틱스",
+   "market": "KOSDAQ",
+   "close": 25400,
+   "change": -1150,
+   "changeRate": -4.33,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 4,
+   "bothDays": 4,
+   "foreign5AmtEok": 63,
+   "organ5AmtEok": 1,
+   "foreign1AmtEok": 2,
+   "organ1AmtEok": 0,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 8024,
+     "oQty": 193,
+     "fAmtEok": 2,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 37128,
+     "oQty": -4605,
+     "fAmtEok": 10,
+     "oAmtEok": -1,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 97080,
+     "oQty": 496,
+     "fAmtEok": 27,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 81996,
+     "oQty": 11,
+     "fAmtEok": 24,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 66,
+     "oQty": 5366,
+     "fAmtEok": 0,
+     "oAmtEok": 2,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": null,
+   "turnover": {
+    "count2000": 6,
+    "maxEok": 5742.2,
+    "todayEok": 214.0,
+    "window": 61,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 25132,
+    "ma20": null,
+    "close": 25400,
+    "bars": 13
+   },
+   "monthly": {
+    "up": false,
+    "ma5": null,
+    "ma12": null,
+    "close": 25400,
+    "bars": 4
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/0035S0/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 4/5일",
+    "2,000억↑ 6회"
+   ]
+  },
+  {
+   "code": "263860",
+   "name": "지니언스",
+   "market": "KOSDAQ",
+   "close": 75000,
+   "change": 9200,
+   "changeRate": 13.98,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 332,
+   "organ5AmtEok": -33,
+   "foreign1AmtEok": 169,
+   "organ1AmtEok": 24,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 225806,
+     "oQty": 31915,
+     "fAmtEok": 169,
+     "oAmtEok": 24,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 137336,
+     "oQty": 39246,
+     "fAmtEok": 90,
+     "oAmtEok": 26,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 15849,
+     "oQty": -45575,
+     "fAmtEok": 10,
+     "oAmtEok": -29,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 59198,
+     "oQty": -117613,
+     "fAmtEok": 37,
+     "oAmtEok": -73,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 39941,
+     "oQty": 28695,
+     "fAmtEok": 26,
+     "oAmtEok": 19,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 32865,
+    "bottom": 29915,
+    "spanA": 32865,
+    "spanB": 29915,
+    "tenkan": 33800,
+    "kijun": 31930
+   },
+   "turnover": {
+    "count2000": 12,
+    "maxEok": 4445.9,
+    "todayEok": 1940.1,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 60730,
+    "ma20": 31201,
+    "close": 75000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 37252,
+    "ma12": 24194,
+    "close": 75000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/263860/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "2,000억↑ 12회",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "003200",
+   "name": "일신방직",
+   "market": "KOSPI",
+   "close": 13290,
+   "change": 1260,
+   "changeRate": 10.47,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 12,
+   "organ5AmtEok": 0,
+   "foreign1AmtEok": 7,
+   "organ1AmtEok": 1,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 49372,
+     "oQty": 6178,
+     "fAmtEok": 7,
+     "oAmtEok": 1,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 13514,
+     "oQty": 2800,
+     "fAmtEok": 2,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 16696,
+     "oQty": -5240,
+     "fAmtEok": 2,
+     "oAmtEok": -1,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 5287,
+     "oQty": 3435,
+     "fAmtEok": 1,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 527,
+     "oQty": -1070,
+     "fAmtEok": 0,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 11335,
+    "bottom": 10548,
+    "spanA": 10548,
+    "spanB": 11335,
+    "tenkan": 10210,
+    "kijun": 10885
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 153.6,
+    "todayEok": 24.3,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 11280,
+    "ma20": 10919,
+    "close": 13290,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 11170,
+    "ma12": 11598,
+    "close": 13290,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/003200/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "036580",
+   "name": "팜스코",
+   "market": "KOSPI",
+   "close": 2500,
+   "change": 130,
+   "changeRate": 5.49,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 1,
+   "organ5AmtEok": -1,
+   "foreign1AmtEok": 1,
+   "organ1AmtEok": -1,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 34126,
+     "oQty": -22648,
+     "fAmtEok": 1,
+     "oAmtEok": -1,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 19197,
+     "oQty": 3715,
+     "fAmtEok": 0,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 10704,
+     "oQty": -3054,
+     "fAmtEok": 0,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 13924,
+     "oQty": 8426,
+     "fAmtEok": 0,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 12204,
+     "oQty": 5483,
+     "fAmtEok": 0,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": true,
+    "top": 2495,
+    "bottom": 2275,
+    "spanA": 2275,
+    "spanB": 2495,
+    "tenkan": 2248,
+    "kijun": 2302
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 147.0,
+    "todayEok": 3.1,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 2305,
+    "ma20": 2415,
+    "close": 2500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 2412,
+    "ma12": 2718,
+    "close": 2500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/036580/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 돌파"
+   ]
+  },
+  {
+   "code": "024110",
+   "name": "기업은행",
+   "market": "KOSPI",
+   "close": 18860,
+   "change": 180,
+   "changeRate": 0.96,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 5,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 59,
+   "organ5AmtEok": 44,
+   "foreign1AmtEok": 15,
+   "organ1AmtEok": 11,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 78216,
+     "oQty": 59763,
+     "fAmtEok": 15,
+     "oAmtEok": 11,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 136403,
+     "oQty": 157167,
+     "fAmtEok": 25,
+     "oAmtEok": 29,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 57193,
+     "oQty": -38911,
+     "fAmtEok": 10,
+     "oAmtEok": -7,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 22250,
+     "oQty": 67364,
+     "fAmtEok": 4,
+     "oAmtEok": 12,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 27279,
+     "oQty": -6887,
+     "fAmtEok": 5,
+     "oAmtEok": -1,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 20095,
+    "bottom": 19360,
+    "spanA": 19360,
+    "spanB": 20095,
+    "tenkan": 19200,
+    "kijun": 19520
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 983.2,
+    "todayEok": 69.4,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 18582,
+    "ma20": 19630,
+    "close": 18860,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 19586,
+    "ma12": 20878,
+    "close": 18860,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/024110/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 아래"
+   ]
+  },
+  {
+   "code": "170790",
+   "name": "파이오링크",
+   "market": "KOSDAQ",
+   "close": 25150,
+   "change": 1950,
+   "changeRate": 8.41,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 5,
+   "bothDays": 4,
+   "foreign5AmtEok": 22,
+   "organ5AmtEok": 16,
+   "foreign1AmtEok": 6,
+   "organ1AmtEok": 7,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 25091,
+     "oQty": 26166,
+     "fAmtEok": 6,
+     "oAmtEok": 7,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 18012,
+     "oQty": 4846,
+     "fAmtEok": 4,
+     "oAmtEok": 1,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 9074,
+     "oQty": 5928,
+     "fAmtEok": 2,
+     "oAmtEok": 1,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 57439,
+     "oQty": 18335,
+     "fAmtEok": 13,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -14609,
+     "oQty": 15152,
+     "fAmtEok": -3,
+     "oAmtEok": 3,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 9435,
+    "bottom": 9200,
+    "spanA": 9435,
+    "spanB": 9200,
+    "tenkan": 9670,
+    "kijun": 9200
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 515.5,
+    "todayEok": 66.2,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 18344,
+    "ma20": 11042,
+    "close": 25150,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 12546,
+    "ma12": 10433,
+    "close": 25150,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/170790/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 5일↑",
+    "쌍끌이 4/5일",
+    "구름대 위",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "272210",
+   "name": "한화시스템",
+   "market": "KOSPI",
+   "close": 71000,
+   "change": -200,
+   "changeRate": -0.28,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 3,
+   "oDays": 5,
+   "bothDays": 3,
+   "foreign5AmtEok": 75,
+   "organ5AmtEok": 229,
+   "foreign1AmtEok": 11,
+   "organ1AmtEok": 22,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 15970,
+     "oQty": 31326,
+     "fAmtEok": 11,
+     "oAmtEok": 22,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -22755,
+     "oQty": 49860,
+     "fAmtEok": -16,
+     "oAmtEok": 36,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -57580,
+     "oQty": 107550,
+     "fAmtEok": -41,
+     "oAmtEok": 77,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 93751,
+     "oQty": 96458,
+     "fAmtEok": 67,
+     "oAmtEok": 69,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 80031,
+     "oQty": 37790,
+     "fAmtEok": 54,
+     "oAmtEok": 25,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 68400,
+    "bottom": 58650,
+    "spanA": 58650,
+    "spanB": 68400,
+    "tenkan": 52100,
+    "kijun": 65200
+   },
+   "turnover": {
+    "count2000": 45,
+    "maxEok": 16939.1,
+    "todayEok": 228.4,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 64740,
+    "ma20": 67985,
+    "close": 71000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 67440,
+    "ma12": 84742,
+    "close": 71000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/272210/total",
+   "badges": [
+    "외인 3/5일↑",
+    "기관 5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "2,000억↑ 45회"
+   ]
+  },
+  {
+   "code": "004020",
+   "name": "현대제철",
+   "market": "KOSPI",
+   "close": 31550,
+   "change": -100,
+   "changeRate": -0.32,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 3,
+   "oDays": 5,
+   "bothDays": 3,
+   "foreign5AmtEok": 52,
+   "organ5AmtEok": 55,
+   "foreign1AmtEok": 27,
+   "organ1AmtEok": 5,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 86527,
+     "oQty": 15767,
+     "fAmtEok": 27,
+     "oAmtEok": 5,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 25116,
+     "oQty": 105212,
+     "fAmtEok": 8,
+     "oAmtEok": 33,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 61397,
+     "oQty": 14669,
+     "fAmtEok": 19,
+     "oAmtEok": 5,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -4806,
+     "oQty": 4937,
+     "fAmtEok": -1,
+     "oAmtEok": 1,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -4208,
+     "oQty": 36856,
+     "fAmtEok": -1,
+     "oAmtEok": 11,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 31075,
+    "bottom": 28038,
+    "spanA": 28038,
+    "spanB": 31075,
+    "tenkan": 28550,
+    "kijun": 27525
+   },
+   "turnover": {
+    "count2000": 1,
+    "maxEok": 5557.8,
+    "todayEok": 124.7,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 29050,
+    "ma20": 29470,
+    "close": 31550,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 29060,
+    "ma12": 32821,
+    "close": 31550,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/004020/total",
+   "badges": [
+    "외인 3/5일↑",
+    "기관 5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위"
+   ]
+  },
+  {
+   "code": "281820",
+   "name": "케이씨텍",
+   "market": "KOSPI",
+   "close": 113800,
+   "change": -1500,
+   "changeRate": -1.3,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D",
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 3,
+   "oDays": 5,
+   "bothDays": 3,
+   "foreign5AmtEok": -11,
+   "organ5AmtEok": 113,
+   "foreign1AmtEok": -10,
+   "organ1AmtEok": 33,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -8348,
+     "oQty": 28969,
+     "fAmtEok": -10,
+     "oAmtEok": 33,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 7932,
+     "oQty": 16718,
+     "fAmtEok": 9,
+     "oAmtEok": 19,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -14204,
+     "oQty": 18995,
+     "fAmtEok": -16,
+     "oAmtEok": 21,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 3810,
+     "oQty": 25930,
+     "fAmtEok": 4,
+     "oAmtEok": 30,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 1828,
+     "oQty": 8754,
+     "fAmtEok": 2,
+     "oAmtEok": 10,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 91875,
+    "bottom": 73988,
+    "spanA": 73988,
+    "spanB": 91875,
+    "tenkan": 68800,
+    "kijun": 79175
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 1348.2,
+    "todayEok": 140.2,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 101660,
+    "ma20": 86040,
+    "close": 113800,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 89740,
+    "ma12": 74817,
+    "close": 113800,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/281820/total",
+   "badges": [
+    "외인 3/5일↑",
+    "기관 5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "068270",
+   "name": "셀트리온",
+   "market": "KOSPI",
+   "close": 212000,
+   "change": -3000,
+   "changeRate": -1.4,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D"
+   ],
+   "fDays": 5,
+   "oDays": 1,
+   "bothDays": 1,
+   "foreign5AmtEok": 724,
+   "organ5AmtEok": -439,
+   "foreign1AmtEok": 72,
+   "organ1AmtEok": -56,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 34023,
+     "oQty": -26196,
+     "fAmtEok": 72,
+     "oAmtEok": -56,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 67585,
+     "oQty": 20208,
+     "fAmtEok": 145,
+     "oAmtEok": 43,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 152085,
+     "oQty": -30720,
+     "fAmtEok": 325,
+     "oAmtEok": -66,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 75207,
+     "oQty": -153083,
+     "fAmtEok": 156,
+     "oAmtEok": -318,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 12410,
+     "oQty": -19828,
+     "fAmtEok": 26,
+     "oAmtEok": -42,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 203675,
+    "bottom": 196350,
+    "spanA": 203675,
+    "spanB": 196350,
+    "tenkan": 210250,
+    "kijun": 197100
+   },
+   "turnover": {
+    "count2000": 25,
+    "maxEok": 6967.0,
+    "todayEok": 562.9,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 216000,
+    "ma20": 198065,
+    "close": 212000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 198180,
+    "ma12": 195111,
+    "close": 212000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/068270/total",
+   "badges": [
+    "외인 5일↑",
+    "구름대 위",
+    "2,000억↑ 25회",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "161890",
+   "name": "한국콜마",
+   "market": "KOSPI",
+   "close": 129600,
+   "change": -3200,
+   "changeRate": -2.41,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D"
+   ],
+   "fDays": 5,
+   "oDays": 0,
+   "bothDays": 0,
+   "foreign5AmtEok": 209,
+   "organ5AmtEok": -241,
+   "foreign1AmtEok": 40,
+   "organ1AmtEok": -49,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 30577,
+     "oQty": -38192,
+     "fAmtEok": 40,
+     "oAmtEok": -49,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 24112,
+     "oQty": -9801,
+     "fAmtEok": 32,
+     "oAmtEok": -13,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 45506,
+     "oQty": -35776,
+     "fAmtEok": 60,
+     "oAmtEok": -47,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 42431,
+     "oQty": -72493,
+     "fAmtEok": 56,
+     "oAmtEok": -96,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 15538,
+     "oQty": -26249,
+     "fAmtEok": 21,
+     "oAmtEok": -36,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 128150,
+    "bottom": 111600,
+    "spanA": 111600,
+    "spanB": 128150,
+    "tenkan": 108950,
+    "kijun": 114250
+   },
+   "turnover": {
+    "count2000": 1,
+    "maxEok": 3328.7,
+    "todayEok": 164.3,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 133700,
+    "ma20": 132375,
+    "close": 129600,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 135220,
+    "ma12": 105600,
+    "close": 129600,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/161890/total",
+   "badges": [
+    "외인 5일↑",
+    "구름대 위",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "448900",
+   "name": "한국피아이엠",
+   "market": "KOSDAQ",
+   "close": 86500,
+   "change": 5500,
+   "changeRate": 6.79,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D"
+   ],
+   "fDays": 5,
+   "oDays": 2,
+   "bothDays": 2,
+   "foreign5AmtEok": 42,
+   "organ5AmtEok": -16,
+   "foreign1AmtEok": 16,
+   "organ1AmtEok": 23,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 18836,
+     "oQty": 26432,
+     "fAmtEok": 16,
+     "oAmtEok": 23,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 3465,
+     "oQty": -27377,
+     "fAmtEok": 3,
+     "oAmtEok": -22,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 4688,
+     "oQty": -5739,
+     "fAmtEok": 4,
+     "oAmtEok": -5,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 2530,
+     "oQty": -34225,
+     "fAmtEok": 2,
+     "oAmtEok": -29,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 19552,
+     "oQty": 18821,
+     "fAmtEok": 17,
+     "oAmtEok": 17,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 45575,
+    "bottom": 41388,
+    "spanA": 41388,
+    "spanB": 45575,
+    "tenkan": 39275,
+    "kijun": 43500
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 1447.3,
+    "todayEok": 290.6,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 74340,
+    "ma20": 55632,
+    "close": 86500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 59360,
+    "ma12": 76925,
+    "close": 86500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/448900/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 2/5일↑",
+    "구름대 위",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "009420",
+   "name": "한올바이오파마",
+   "market": "KOSPI",
+   "close": 57200,
+   "change": -700,
+   "changeRate": -1.21,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D"
+   ],
+   "fDays": 5,
+   "oDays": 2,
+   "bothDays": 2,
+   "foreign5AmtEok": 135,
+   "organ5AmtEok": 2,
+   "foreign1AmtEok": 20,
+   "organ1AmtEok": 30,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 35501,
+     "oQty": 52474,
+     "fAmtEok": 20,
+     "oAmtEok": 30,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 51612,
+     "oQty": 62558,
+     "fAmtEok": 30,
+     "oAmtEok": 36,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 85305,
+     "oQty": -29138,
+     "fAmtEok": 48,
+     "oAmtEok": -17,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 23825,
+     "oQty": -46416,
+     "fAmtEok": 14,
+     "oAmtEok": -27,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 37850,
+     "oQty": -32205,
+     "fAmtEok": 23,
+     "oAmtEok": -20,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 45950,
+    "bottom": 45125,
+    "spanA": 45125,
+    "spanB": 45950,
+    "tenkan": 45150,
+    "kijun": 45100
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 1832.5,
+    "todayEok": 140.2,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 60140,
+    "ma20": 51585,
+    "close": 57200,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 51830,
+    "ma12": 53612,
+    "close": 57200,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/009420/total",
+   "badges": [
+    "외인 5일↑",
+    "기관 2/5일↑",
+    "구름대 위",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "128940",
+   "name": "한미약품",
+   "market": "KOSPI",
+   "close": 443000,
+   "change": -5000,
+   "changeRate": -1.12,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D"
+   ],
+   "fDays": 5,
+   "oDays": 0,
+   "bothDays": 0,
+   "foreign5AmtEok": 133,
+   "organ5AmtEok": -291,
+   "foreign1AmtEok": 31,
+   "organ1AmtEok": -46,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 6919,
+     "oQty": -10332,
+     "fAmtEok": 31,
+     "oAmtEok": -46,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 11282,
+     "oQty": -17491,
+     "fAmtEok": 51,
+     "oAmtEok": -78,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 3652,
+     "oQty": -5546,
+     "fAmtEok": 16,
+     "oAmtEok": -25,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 2550,
+     "oQty": -26905,
+     "fAmtEok": 12,
+     "oAmtEok": -122,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 5001,
+     "oQty": -4250,
+     "fAmtEok": 23,
+     "oAmtEok": -20,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 450500,
+    "bottom": 448000,
+    "spanA": 450500,
+    "spanB": 448000,
+    "tenkan": 467000,
+    "kijun": 434000
+   },
+   "turnover": {
+    "count2000": 8,
+    "maxEok": 3863.9,
+    "todayEok": 153.6,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 465900,
+    "ma20": 457275,
+    "close": 443000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 467100,
+    "ma12": 467458,
+    "close": 443000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/128940/total",
+   "badges": [
+    "외인 5일↑",
+    "구름대 아래",
+    "2,000억↑ 8회"
+   ]
+  },
+  {
+   "code": "003490",
+   "name": "대한항공",
+   "market": "KOSPI",
+   "close": 29650,
+   "change": -250,
+   "changeRate": -0.84,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D"
+   ],
+   "fDays": 5,
+   "oDays": 1,
+   "bothDays": 1,
+   "foreign5AmtEok": 365,
+   "organ5AmtEok": -490,
+   "foreign1AmtEok": 3,
+   "organ1AmtEok": 44,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 8595,
+     "oQty": 148312,
+     "fAmtEok": 3,
+     "oAmtEok": 44,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 272192,
+     "oQty": -462354,
+     "fAmtEok": 81,
+     "oAmtEok": -138,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 512772,
+     "oQty": -559127,
+     "fAmtEok": 152,
+     "oAmtEok": -166,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 265702,
+     "oQty": -535545,
+     "fAmtEok": 79,
+     "oAmtEok": -159,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 169736,
+     "oQty": -239414,
+     "fAmtEok": 50,
+     "oAmtEok": -71,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 29900,
+    "bottom": 29025,
+    "spanA": 29900,
+    "spanB": 29025,
+    "tenkan": 30775,
+    "kijun": 29025
+   },
+   "turnover": {
+    "count2000": 6,
+    "maxEok": 3620.8,
+    "todayEok": 351.9,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 30500,
+    "ma20": 29275,
+    "close": 29650,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 29440,
+    "ma12": 27246,
+    "close": 29650,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/003490/total",
+   "badges": [
+    "외인 5일↑",
+    "구름대 안",
+    "2,000억↑ 6회",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "033780",
+   "name": "KT&G",
+   "market": "KOSPI",
+   "close": 159500,
+   "change": -2300,
+   "changeRate": -1.42,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "F_5D",
+   "grades": [
+    "F_5D"
+   ],
+   "fDays": 5,
+   "oDays": 0,
+   "bothDays": 0,
+   "foreign5AmtEok": 190,
+   "organ5AmtEok": -382,
+   "foreign1AmtEok": 2,
+   "organ1AmtEok": -86,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 1412,
+     "oQty": -53730,
+     "fAmtEok": 2,
+     "oAmtEok": -86,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 51891,
+     "oQty": -26373,
+     "fAmtEok": 84,
+     "oAmtEok": -43,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 11464,
+     "oQty": -40637,
+     "fAmtEok": 18,
+     "oAmtEok": -65,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 11163,
+     "oQty": -59530,
+     "fAmtEok": 18,
+     "oAmtEok": -95,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 42352,
+     "oQty": -57684,
+     "fAmtEok": 68,
+     "oAmtEok": -93,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 184100,
+    "bottom": 183450,
+    "spanA": 183450,
+    "spanB": 184100,
+    "tenkan": 181150,
+    "kijun": 185750
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 1494.9,
+    "todayEok": 273.1,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 167000,
+    "ma20": 176525,
+    "close": 159500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 176940,
+    "ma12": 172725,
+    "close": 159500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/033780/total",
+   "badges": [
+    "외인 5일↑",
+    "구름대 아래"
+   ]
+  },
+  {
+   "code": "005380",
+   "name": "현대차",
+   "market": "KOSPI",
+   "close": 326000,
+   "change": 9000,
+   "changeRate": 2.84,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": 505,
+   "organ5AmtEok": 1719,
+   "foreign1AmtEok": -46,
+   "organ1AmtEok": 276,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -14227,
+     "oQty": 84681,
+     "fAmtEok": -46,
+     "oAmtEok": 276,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -46955,
+     "oQty": 75087,
+     "fAmtEok": -149,
+     "oAmtEok": 238,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -148568,
+     "oQty": 149708,
+     "fAmtEok": -464,
+     "oAmtEok": 467,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 332060,
+     "oQty": 167470,
+     "fAmtEok": 1063,
+     "oAmtEok": 536,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 36938,
+     "oQty": 73582,
+     "fAmtEok": 101,
+     "oAmtEok": 202,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": true,
+    "top": 323500,
+    "bottom": 279000,
+    "spanA": 279000,
+    "spanB": 323500,
+    "tenkan": 269000,
+    "kijun": 289000
+   },
+   "turnover": {
+    "count2000": 185,
+    "maxEok": 42987.8,
+    "todayEok": 4188.9,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 283200,
+    "ma20": 326725,
+    "close": 326000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 327200,
+    "ma12": 449375,
+    "close": 326000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/005380/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 돌파",
+    "2,000억↑ 185회"
+   ]
+  },
+  {
+   "code": "000270",
+   "name": "기아",
+   "market": "KOSPI",
+   "close": 111900,
+   "change": 2000,
+   "changeRate": 1.82,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -668,
+   "organ5AmtEok": 1411,
+   "foreign1AmtEok": -329,
+   "organ1AmtEok": 441,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -293896,
+     "oQty": 393848,
+     "fAmtEok": -329,
+     "oAmtEok": 441,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -107114,
+     "oQty": 244475,
+     "fAmtEok": -118,
+     "oAmtEok": 269,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -174704,
+     "oQty": 346948,
+     "fAmtEok": -185,
+     "oAmtEok": 367,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -9665,
+     "oQty": 257151,
+     "fAmtEok": -10,
+     "oAmtEok": 268,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -26488,
+     "oQty": 68266,
+     "fAmtEok": -26,
+     "oAmtEok": 66,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": true,
+    "top": 110300,
+    "bottom": 98525,
+    "spanA": 98525,
+    "spanB": 110300,
+    "tenkan": 94900,
+    "kijun": 102150
+   },
+   "turnover": {
+    "count2000": 77,
+    "maxEok": 7601.5,
+    "todayEok": 947.7,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 100080,
+    "ma20": 110340,
+    "close": 111900,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 109840,
+    "ma12": 136950,
+    "close": 111900,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/000270/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 돌파",
+    "2,000억↑ 77회"
+   ]
+  },
+  {
+   "code": "012330",
+   "name": "현대모비스",
+   "market": "KOSPI",
+   "close": 461000,
+   "change": 16000,
+   "changeRate": 3.6,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 1,
+   "oDays": 5,
+   "bothDays": 1,
+   "foreign5AmtEok": -1177,
+   "organ5AmtEok": 3161,
+   "foreign1AmtEok": -277,
+   "organ1AmtEok": 579,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -60045,
+     "oQty": 125670,
+     "fAmtEok": -277,
+     "oAmtEok": 579,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -12352,
+     "oQty": 36138,
+     "fAmtEok": -55,
+     "oAmtEok": 161,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 2078,
+     "oQty": 67769,
+     "fAmtEok": 9,
+     "oAmtEok": 301,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -79992,
+     "oQty": 238679,
+     "fAmtEok": -359,
+     "oAmtEok": 1070,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -119158,
+     "oQty": 253099,
+     "fAmtEok": -495,
+     "oAmtEok": 1050,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 376750,
+    "bottom": 346625,
+    "spanA": 346625,
+    "spanB": 376750,
+    "tenkan": 348250,
+    "kijun": 345000
+   },
+   "turnover": {
+    "count2000": 73,
+    "maxEok": 15078.0,
+    "todayEok": 1698.3,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 388400,
+    "ma20": 390500,
+    "close": 461000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 397200,
+    "ma12": 458250,
+    "close": 461000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/012330/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 위",
+    "2,000억↑ 73회"
+   ]
+  },
+  {
+   "code": "006340",
+   "name": "대원전선",
+   "market": "KOSPI",
+   "close": 11170,
+   "change": 140,
+   "changeRate": 1.27,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": 10,
+   "organ5AmtEok": 29,
+   "foreign1AmtEok": -12,
+   "organ1AmtEok": 6,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -110911,
+     "oQty": 50297,
+     "fAmtEok": -12,
+     "oAmtEok": 6,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -21034,
+     "oQty": 72311,
+     "fAmtEok": -2,
+     "oAmtEok": 8,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -2791,
+     "oQty": 39332,
+     "fAmtEok": 0,
+     "oAmtEok": 4,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 80229,
+     "oQty": 50411,
+     "fAmtEok": 9,
+     "oAmtEok": 6,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 132992,
+     "oQty": 45879,
+     "fAmtEok": 15,
+     "oAmtEok": 5,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 10920,
+    "bottom": 8660,
+    "spanA": 8660,
+    "spanB": 10920,
+    "tenkan": 8180,
+    "kijun": 9140
+   },
+   "turnover": {
+    "count2000": 36,
+    "maxEok": 12412.6,
+    "todayEok": 142.5,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 10296,
+    "ma20": 11344,
+    "close": 11170,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 11100,
+    "ma12": 10103,
+    "close": 11170,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/006340/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 위",
+    "2,000억↑ 36회",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "032830",
+   "name": "삼성생명",
+   "market": "KOSPI",
+   "close": 278500,
+   "change": -1500,
+   "changeRate": -0.54,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -400,
+   "organ5AmtEok": 840,
+   "foreign1AmtEok": -56,
+   "organ1AmtEok": 182,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -20267,
+     "oQty": 65513,
+     "fAmtEok": -56,
+     "oAmtEok": 182,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -51984,
+     "oQty": 98544,
+     "fAmtEok": -146,
+     "oAmtEok": 276,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -28104,
+     "oQty": 61498,
+     "fAmtEok": -78,
+     "oAmtEok": 170,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -40280,
+     "oQty": 65411,
+     "fAmtEok": -115,
+     "oAmtEok": 186,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -1956,
+     "oQty": 9709,
+     "fAmtEok": -5,
+     "oAmtEok": 26,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 269500,
+    "bottom": 248625,
+    "spanA": 248625,
+    "spanB": 269500,
+    "tenkan": 246250,
+    "kijun": 251000
+   },
+   "turnover": {
+    "count2000": 29,
+    "maxEok": 4492.5,
+    "todayEok": 493.7,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 263600,
+    "ma20": 273775,
+    "close": 278500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 279000,
+    "ma12": 281192,
+    "close": 278500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/032830/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 위",
+    "2,000억↑ 29회"
+   ]
+  },
+  {
+   "code": "034730",
+   "name": "SK",
+   "market": "KOSPI",
+   "close": 533000,
+   "change": -4000,
+   "changeRate": -0.74,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -190,
+   "organ5AmtEok": 575,
+   "foreign1AmtEok": 27,
+   "organ1AmtEok": 149,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 5047,
+     "oQty": 27948,
+     "fAmtEok": 27,
+     "oAmtEok": 149,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -1355,
+     "oQty": 10530,
+     "fAmtEok": -7,
+     "oAmtEok": 57,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -25825,
+     "oQty": 28708,
+     "fAmtEok": -135,
+     "oAmtEok": 150,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 23272,
+     "oQty": 7340,
+     "fAmtEok": 129,
+     "oAmtEok": 41,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -38252,
+     "oQty": 33361,
+     "fAmtEok": -204,
+     "oAmtEok": 178,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 523750,
+    "bottom": 483375,
+    "spanA": 483375,
+    "spanB": 523750,
+    "tenkan": 479500,
+    "kijun": 487250
+   },
+   "turnover": {
+    "count2000": 22,
+    "maxEok": 9583.6,
+    "todayEok": 624.1,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 536600,
+    "ma20": 533825,
+    "close": 533000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 536700,
+    "ma12": 517583,
+    "close": 533000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/034730/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 위",
+    "2,000억↑ 22회",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "051910",
+   "name": "LG화학",
+   "market": "KOSPI",
+   "close": 262000,
+   "change": -3000,
+   "changeRate": -1.13,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -18,
+   "organ5AmtEok": 135,
+   "foreign1AmtEok": 6,
+   "organ1AmtEok": 14,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 2361,
+     "oQty": 5475,
+     "fAmtEok": 6,
+     "oAmtEok": 14,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -3266,
+     "oQty": 3750,
+     "fAmtEok": -9,
+     "oAmtEok": 10,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -5084,
+     "oQty": 12973,
+     "fAmtEok": -13,
+     "oAmtEok": 34,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -11792,
+     "oQty": 23425,
+     "fAmtEok": -32,
+     "oAmtEok": 63,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 11041,
+     "oQty": 5257,
+     "fAmtEok": 30,
+     "oAmtEok": 14,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 250250,
+    "bottom": 232750,
+    "spanA": 232750,
+    "spanB": 250250,
+    "tenkan": 225250,
+    "kijun": 240250
+   },
+   "turnover": {
+    "count2000": 11,
+    "maxEok": 4784.7,
+    "todayEok": 238.4,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 244900,
+    "ma20": 251725,
+    "close": 262000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 249400,
+    "ma12": 298000,
+    "close": 262000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/051910/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 위",
+    "2,000억↑ 11회"
+   ]
+  },
+  {
+   "code": "006360",
+   "name": "GS건설",
+   "market": "KOSPI",
+   "close": 32500,
+   "change": 500,
+   "changeRate": 1.56,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": 6,
+   "organ5AmtEok": 130,
+   "foreign1AmtEok": 17,
+   "organ1AmtEok": 30,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 52366,
+     "oQty": 91225,
+     "fAmtEok": 17,
+     "oAmtEok": 30,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -9138,
+     "oQty": 113544,
+     "fAmtEok": -3,
+     "oAmtEok": 36,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -12781,
+     "oQty": 30739,
+     "fAmtEok": -4,
+     "oAmtEok": 9,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -23814,
+     "oQty": 142147,
+     "fAmtEok": -7,
+     "oAmtEok": 44,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 10829,
+     "oQty": 35654,
+     "fAmtEok": 3,
+     "oAmtEok": 11,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": true,
+    "top": 32375,
+    "bottom": 30025,
+    "spanA": 30025,
+    "spanB": 32375,
+    "tenkan": 30975,
+    "kijun": 29075
+   },
+   "turnover": {
+    "count2000": 10,
+    "maxEok": 5862.1,
+    "todayEok": 302.9,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 30350,
+    "ma20": 32010,
+    "close": 32500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 31480,
+    "ma12": 28398,
+    "close": 32500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/006360/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 돌파",
+    "2,000억↑ 10회",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "003550",
+   "name": "LG",
+   "market": "KOSPI",
+   "close": 108100,
+   "change": 1100,
+   "changeRate": 1.03,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -384,
+   "organ5AmtEok": 426,
+   "foreign1AmtEok": -69,
+   "organ1AmtEok": 89,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -64213,
+     "oQty": 81924,
+     "fAmtEok": -69,
+     "oAmtEok": 89,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -73837,
+     "oQty": 87991,
+     "fAmtEok": -79,
+     "oAmtEok": 94,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -43194,
+     "oQty": 41451,
+     "fAmtEok": -45,
+     "oAmtEok": 43,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -144470,
+     "oQty": 151396,
+     "fAmtEok": -151,
+     "oAmtEok": 158,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -39639,
+     "oQty": 41169,
+     "fAmtEok": -40,
+     "oAmtEok": 42,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 105400,
+    "bottom": 92475,
+    "spanA": 92475,
+    "spanB": 105400,
+    "tenkan": 89350,
+    "kijun": 95600
+   },
+   "turnover": {
+    "count2000": 5,
+    "maxEok": 9064.0,
+    "todayEok": 187.4,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 101420,
+    "ma20": 104530,
+    "close": 108100,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 105580,
+    "ma12": 104517,
+    "close": 108100,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/003550/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 위",
+    "2,000억↑ 5회",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "039490",
+   "name": "키움증권",
+   "market": "KOSPI",
+   "close": 256500,
+   "change": 4000,
+   "changeRate": 1.58,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -731,
+   "organ5AmtEok": 501,
+   "foreign1AmtEok": -183,
+   "organ1AmtEok": 133,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -71263,
+     "oQty": 51843,
+     "fAmtEok": -183,
+     "oAmtEok": 133,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -43222,
+     "oQty": 23070,
+     "fAmtEok": -109,
+     "oAmtEok": 58,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -55722,
+     "oQty": 24203,
+     "fAmtEok": -140,
+     "oAmtEok": 61,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -70267,
+     "oQty": 53358,
+     "fAmtEok": -177,
+     "oAmtEok": 134,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -50908,
+     "oQty": 47969,
+     "fAmtEok": -122,
+     "oAmtEok": 115,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 228900,
+    "bottom": 200525,
+    "spanA": 200525,
+    "spanB": 228900,
+    "tenkan": 193400,
+    "kijun": 207650
+   },
+   "turnover": {
+    "count2000": 1,
+    "maxEok": 2814.7,
+    "todayEok": 399.1,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 238200,
+    "ma20": 242445,
+    "close": 256500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 251700,
+    "ma12": 331958,
+    "close": 256500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/039490/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 위"
+   ]
+  },
+  {
+   "code": "181710",
+   "name": "NHN",
+   "market": "KOSPI",
+   "close": 77000,
+   "change": 3600,
+   "changeRate": 4.9,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -134,
+   "organ5AmtEok": 145,
+   "foreign1AmtEok": -23,
+   "organ1AmtEok": 41,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -29702,
+     "oQty": 53269,
+     "fAmtEok": -23,
+     "oAmtEok": 41,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -22392,
+     "oQty": 34430,
+     "fAmtEok": -16,
+     "oAmtEok": 25,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -29851,
+     "oQty": 30489,
+     "fAmtEok": -21,
+     "oAmtEok": 21,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -74665,
+     "oQty": 60626,
+     "fAmtEok": -54,
+     "oAmtEok": 43,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -30249,
+     "oQty": 23370,
+     "fAmtEok": -20,
+     "oAmtEok": 15,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 70012,
+    "bottom": 66275,
+    "spanA": 70012,
+    "spanB": 66275,
+    "tenkan": 73750,
+    "kijun": 66275
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 1044.2,
+    "todayEok": 143.0,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 66100,
+    "ma20": 61938,
+    "close": 77000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 63330,
+    "ma12": 49054,
+    "close": 77000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/181710/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 위",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "404990",
+   "name": "신한서부티엔디리츠",
+   "market": "KOSPI",
+   "close": 4000,
+   "change": 120,
+   "changeRate": 3.09,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": 0,
+   "organ5AmtEok": 4,
+   "foreign1AmtEok": 0,
+   "organ1AmtEok": 2,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -950,
+     "oQty": 58182,
+     "fAmtEok": 0,
+     "oAmtEok": 2,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 939,
+     "oQty": 31070,
+     "fAmtEok": 0,
+     "oAmtEok": 1,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -6809,
+     "oQty": 1844,
+     "fAmtEok": 0,
+     "oAmtEok": 0,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 627,
+     "oQty": 687,
+     "fAmtEok": 0,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -4573,
+     "oQty": 23962,
+     "fAmtEok": 0,
+     "oAmtEok": 1,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 3748,
+    "bottom": 3630,
+    "spanA": 3630,
+    "spanB": 3748,
+    "tenkan": 3512,
+    "kijun": 3748
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 88.6,
+    "todayEok": 4.0,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 3737,
+    "ma20": 3801,
+    "close": 4000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 3810,
+    "ma12": 3965,
+    "close": 4000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/404990/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 위"
+   ]
+  },
+  {
+   "code": "232140",
+   "name": "와이씨",
+   "market": "KOSDAQ",
+   "close": 16510,
+   "change": 150,
+   "changeRate": 0.92,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -88,
+   "organ5AmtEok": 100,
+   "foreign1AmtEok": -11,
+   "organ1AmtEok": 21,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -69349,
+     "oQty": 128264,
+     "fAmtEok": -11,
+     "oAmtEok": 21,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -108410,
+     "oQty": 170114,
+     "fAmtEok": -18,
+     "oAmtEok": 28,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -71127,
+     "oQty": 160632,
+     "fAmtEok": -11,
+     "oAmtEok": 26,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -211577,
+     "oQty": 128300,
+     "fAmtEok": -36,
+     "oAmtEok": 22,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -74976,
+     "oQty": 19561,
+     "fAmtEok": -12,
+     "oAmtEok": 3,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 13920,
+    "bottom": 12695,
+    "spanA": 12695,
+    "spanB": 13920,
+    "tenkan": 12700,
+    "kijun": 12690
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 1608.3,
+    "todayEok": 108.8,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 15072,
+    "ma20": 13374,
+    "close": 16510,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 13790,
+    "ma12": 15575,
+    "close": 16510,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/232140/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 위",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "138040",
+   "name": "메리츠금융지주",
+   "market": "KOSPI",
+   "close": 133500,
+   "change": -1700,
+   "changeRate": -1.26,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -18,
+   "organ5AmtEok": 237,
+   "foreign1AmtEok": -17,
+   "organ1AmtEok": 38,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -12782,
+     "oQty": 28372,
+     "fAmtEok": -17,
+     "oAmtEok": 38,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 32771,
+     "oQty": 76932,
+     "fAmtEok": 44,
+     "oAmtEok": 104,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 3002,
+     "oQty": 7702,
+     "fAmtEok": 4,
+     "oAmtEok": 10,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -22740,
+     "oQty": 33304,
+     "fAmtEok": -29,
+     "oAmtEok": 43,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -15573,
+     "oQty": 33491,
+     "fAmtEok": -20,
+     "oAmtEok": 42,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 124700,
+    "bottom": 123325,
+    "spanA": 123325,
+    "spanB": 124700,
+    "tenkan": 121950,
+    "kijun": 124700
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 1198.9,
+    "todayEok": 129.4,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 128360,
+    "ma20": 126660,
+    "close": 133500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 128740,
+    "ma12": 120250,
+    "close": 133500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/138040/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 위",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "310210",
+   "name": "보로노이",
+   "market": "KOSDAQ",
+   "close": 205000,
+   "change": -7000,
+   "changeRate": -3.3,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": 43,
+   "organ5AmtEok": 287,
+   "foreign1AmtEok": 121,
+   "organ1AmtEok": 11,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 58806,
+     "oQty": 5379,
+     "fAmtEok": 121,
+     "oAmtEok": 11,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 1645,
+     "oQty": 18171,
+     "fAmtEok": 3,
+     "oAmtEok": 39,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -10452,
+     "oQty": 27063,
+     "fAmtEok": -23,
+     "oAmtEok": 60,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -11293,
+     "oQty": 31391,
+     "fAmtEok": -24,
+     "oAmtEok": 67,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -16382,
+     "oQty": 52201,
+     "fAmtEok": -34,
+     "oAmtEok": 110,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 131200,
+    "bottom": 110900,
+    "spanA": 110900,
+    "spanB": 131200,
+    "tenkan": 104700,
+    "kijun": 117100
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 912.5,
+    "todayEok": 422.9,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 179580,
+    "ma20": 146705,
+    "close": 205000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 152500,
+    "ma12": 208050,
+    "close": 205000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/310210/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 위",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "129920",
+   "name": "대성하이텍",
+   "market": "KOSDAQ",
+   "close": 12300,
+   "change": -510,
+   "changeRate": -3.98,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": 4,
+   "organ5AmtEok": 41,
+   "foreign1AmtEok": -4,
+   "organ1AmtEok": 19,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -32794,
+     "oQty": 157231,
+     "fAmtEok": -4,
+     "oAmtEok": 19,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -111859,
+     "oQty": 105370,
+     "fAmtEok": -14,
+     "oAmtEok": 13,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 158286,
+     "oQty": 17893,
+     "fAmtEok": 21,
+     "oAmtEok": 2,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -99642,
+     "oQty": 17731,
+     "fAmtEok": -13,
+     "oAmtEok": 2,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 109490,
+     "oQty": 37312,
+     "fAmtEok": 14,
+     "oAmtEok": 5,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 5875,
+    "bottom": 5162,
+    "spanA": 5162,
+    "spanB": 5875,
+    "tenkan": 4450,
+    "kijun": 5875
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 296.6,
+    "todayEok": 126.2,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 11070,
+    "ma20": 7206,
+    "close": 12300,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 8060,
+    "ma12": 7804,
+    "close": 12300,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/129920/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 위",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "034020",
+   "name": "두산에너빌리티",
+   "market": "KOSPI",
+   "close": 55000,
+   "change": -2200,
+   "changeRate": -3.85,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": 3,
+   "organ5AmtEok": 968,
+   "foreign1AmtEok": -269,
+   "organ1AmtEok": 65,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -489806,
+     "oQty": 118617,
+     "fAmtEok": -269,
+     "oAmtEok": 65,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 516835,
+     "oQty": 916005,
+     "fAmtEok": 296,
+     "oAmtEok": 524,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -117904,
+     "oQty": 16440,
+     "fAmtEok": -61,
+     "oAmtEok": 9,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -170020,
+     "oQty": 322202,
+     "fAmtEok": -89,
+     "oAmtEok": 169,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 245367,
+     "oQty": 393110,
+     "fAmtEok": 126,
+     "oAmtEok": 201,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 67975,
+    "bottom": 49812,
+    "spanA": 49812,
+    "spanB": 67975,
+    "tenkan": 45200,
+    "kijun": 54425
+   },
+   "turnover": {
+    "count2000": 168,
+    "maxEok": 17125.2,
+    "todayEok": 1141.2,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 49860,
+    "ma20": 64968,
+    "close": 55000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 64040,
+    "ma12": 82958,
+    "close": 55000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/034020/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 168회"
+   ]
+  },
+  {
+   "code": "066570",
+   "name": "LG전자",
+   "market": "KOSPI",
+   "close": 177600,
+   "change": 7800,
+   "changeRate": 4.59,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -603,
+   "organ5AmtEok": 1333,
+   "foreign1AmtEok": -61,
+   "organ1AmtEok": 572,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -34453,
+     "oQty": 322195,
+     "fAmtEok": -61,
+     "oAmtEok": 572,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -37004,
+     "oQty": 62254,
+     "fAmtEok": -63,
+     "oAmtEok": 106,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -16538,
+     "oQty": 31455,
+     "fAmtEok": -27,
+     "oAmtEok": 52,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -157475,
+     "oQty": 193816,
+     "fAmtEok": -267,
+     "oAmtEok": 329,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -114487,
+     "oQty": 168865,
+     "fAmtEok": -185,
+     "oAmtEok": 274,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 183050,
+    "bottom": 143750,
+    "spanA": 143750,
+    "spanB": 183050,
+    "tenkan": 136250,
+    "kijun": 151250
+   },
+   "turnover": {
+    "count2000": 95,
+    "maxEok": 41081.8,
+    "todayEok": 1801.8,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 157500,
+    "ma20": 175175,
+    "close": 177600,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 181960,
+    "ma12": 171600,
+    "close": 177600,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/066570/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 95회",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "006800",
+   "name": "미래에셋증권",
+   "market": "KOSPI",
+   "close": 26450,
+   "change": 650,
+   "changeRate": 2.52,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -200,
+   "organ5AmtEok": 268,
+   "foreign1AmtEok": -54,
+   "organ1AmtEok": 78,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -205517,
+     "oQty": 295046,
+     "fAmtEok": -54,
+     "oAmtEok": 78,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -163448,
+     "oQty": 182522,
+     "fAmtEok": -42,
+     "oAmtEok": 47,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -44478,
+     "oQty": 37762,
+     "fAmtEok": -11,
+     "oAmtEok": 9,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -107156,
+     "oQty": 474246,
+     "fAmtEok": -28,
+     "oAmtEok": 123,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -270823,
+     "oQty": 46043,
+     "fAmtEok": -65,
+     "oAmtEok": 11,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 27965,
+    "bottom": 22190,
+    "spanA": 22190,
+    "spanB": 27965,
+    "tenkan": 21265,
+    "kijun": 23115
+   },
+   "turnover": {
+    "count2000": 67,
+    "maxEok": 17322.4,
+    "todayEok": 304.4,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 24970,
+    "ma20": 28172,
+    "close": 26450,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 28490,
+    "ma12": 43484,
+    "close": 26450,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/006800/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 67회"
+   ]
+  },
+  {
+   "code": "011070",
+   "name": "LG이노텍",
+   "market": "KOSPI",
+   "close": 370000,
+   "change": 22000,
+   "changeRate": 6.32,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -210,
+   "organ5AmtEok": 322,
+   "foreign1AmtEok": -118,
+   "organ1AmtEok": 224,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -31807,
+     "oQty": 60483,
+     "fAmtEok": -118,
+     "oAmtEok": 224,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 360,
+     "oQty": 9739,
+     "fAmtEok": 1,
+     "oAmtEok": 34,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -12805,
+     "oQty": 6767,
+     "fAmtEok": -43,
+     "oAmtEok": 23,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -14767,
+     "oQty": 8530,
+     "fAmtEok": -51,
+     "oAmtEok": 29,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 315,
+     "oQty": 3866,
+     "fAmtEok": 1,
+     "oAmtEok": 12,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 455750,
+    "bottom": 311375,
+    "spanA": 311375,
+    "spanB": 455750,
+    "tenkan": 280000,
+    "kijun": 342750
+   },
+   "turnover": {
+    "count2000": 59,
+    "maxEok": 23419.6,
+    "todayEok": 865.2,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 321000,
+    "ma20": 433325,
+    "close": 370000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 442900,
+    "ma12": 549833,
+    "close": 370000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/011070/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 59회"
+   ]
+  },
+  {
+   "code": "028260",
+   "name": "삼성물산",
+   "market": "KOSPI",
+   "close": 321000,
+   "change": 0,
+   "changeRate": 0.0,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 1,
+   "oDays": 5,
+   "bothDays": 1,
+   "foreign5AmtEok": -1006,
+   "organ5AmtEok": 1318,
+   "foreign1AmtEok": -295,
+   "organ1AmtEok": 325,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -91971,
+     "oQty": 101389,
+     "fAmtEok": -295,
+     "oAmtEok": 325,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -114817,
+     "oQty": 104325,
+     "fAmtEok": -369,
+     "oAmtEok": 335,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -82475,
+     "oQty": 87800,
+     "fAmtEok": -256,
+     "oAmtEok": 273,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -38839,
+     "oQty": 121702,
+     "fAmtEok": -123,
+     "oAmtEok": 385,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 12337,
+     "oQty": 159,
+     "fAmtEok": 37,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 330500,
+    "bottom": 288375,
+    "spanA": 288375,
+    "spanB": 330500,
+    "tenkan": 279500,
+    "kijun": 297250
+   },
+   "turnover": {
+    "count2000": 59,
+    "maxEok": 7125.8,
+    "todayEok": 702.1,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 294400,
+    "ma20": 321500,
+    "close": 321000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 324500,
+    "ma12": 339917,
+    "close": 321000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/028260/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 59회"
+   ]
+  },
+  {
+   "code": "000720",
+   "name": "현대건설",
+   "market": "KOSPI",
+   "close": 90800,
+   "change": -1200,
+   "changeRate": -1.3,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -213,
+   "organ5AmtEok": 641,
+   "foreign1AmtEok": -84,
+   "organ1AmtEok": 103,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -92848,
+     "oQty": 113979,
+     "fAmtEok": -84,
+     "oAmtEok": 103,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -161445,
+     "oQty": 368338,
+     "fAmtEok": -149,
+     "oAmtEok": 339,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 30090,
+     "oQty": 27387,
+     "fAmtEok": 25,
+     "oAmtEok": 23,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -21779,
+     "oQty": 76721,
+     "fAmtEok": -18,
+     "oAmtEok": 65,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 16046,
+     "oQty": 136793,
+     "fAmtEok": 13,
+     "oAmtEok": 111,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 107550,
+    "bottom": 82750,
+    "spanA": 82750,
+    "spanB": 107550,
+    "tenkan": 80400,
+    "kijun": 85100
+   },
+   "turnover": {
+    "count2000": 55,
+    "maxEok": 15907.9,
+    "todayEok": 289.3,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 80800,
+    "ma20": 98915,
+    "close": 90800,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 98000,
+    "ma12": 118083,
+    "close": 90800,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/000720/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 55회"
+   ]
+  },
+  {
+   "code": "001440",
+   "name": "대한전선",
+   "market": "KOSPI",
+   "close": 20800,
+   "change": -350,
+   "changeRate": -1.65,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 1,
+   "oDays": 5,
+   "bothDays": 1,
+   "foreign5AmtEok": -46,
+   "organ5AmtEok": 52,
+   "foreign1AmtEok": -34,
+   "organ1AmtEok": 10,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -163770,
+     "oQty": 50156,
+     "fAmtEok": -34,
+     "oAmtEok": 10,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -19929,
+     "oQty": 45236,
+     "fAmtEok": -4,
+     "oAmtEok": 10,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -79005,
+     "oQty": 13539,
+     "fAmtEok": -16,
+     "oAmtEok": 3,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -51903,
+     "oQty": 72211,
+     "fAmtEok": -11,
+     "oAmtEok": 15,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 92104,
+     "oQty": 66402,
+     "fAmtEok": 19,
+     "oAmtEok": 14,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 24800,
+    "bottom": 19032,
+    "spanA": 19032,
+    "spanB": 24800,
+    "tenkan": 17790,
+    "kijun": 20275
+   },
+   "turnover": {
+    "count2000": 50,
+    "maxEok": 20651.2,
+    "todayEok": 190.4,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 20322,
+    "ma20": 24232,
+    "close": 20800,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 23716,
+    "ma12": 30794,
+    "close": 20800,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/001440/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 50회"
+   ]
+  },
+  {
+   "code": "267260",
+   "name": "HD현대일렉트릭",
+   "market": "KOSPI",
+   "close": 551000,
+   "change": -4000,
+   "changeRate": -0.72,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -85,
+   "organ5AmtEok": 156,
+   "foreign1AmtEok": -64,
+   "organ1AmtEok": 28,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -11538,
+     "oQty": 5041,
+     "fAmtEok": -64,
+     "oAmtEok": 28,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -5868,
+     "oQty": 7735,
+     "fAmtEok": -33,
+     "oAmtEok": 43,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -3210,
+     "oQty": 301,
+     "fAmtEok": -18,
+     "oAmtEok": 2,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 3966,
+     "oQty": 5661,
+     "fAmtEok": 23,
+     "oAmtEok": 32,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 1203,
+     "oQty": 9149,
+     "fAmtEok": 7,
+     "oAmtEok": 51,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 557500,
+    "bottom": 416500,
+    "spanA": 416500,
+    "spanB": 557500,
+    "tenkan": 393000,
+    "kijun": 440000
+   },
+   "turnover": {
+    "count2000": 47,
+    "maxEok": 5312.9,
+    "todayEok": 390.4,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 518800,
+    "ma20": 584850,
+    "close": 551000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 574100,
+    "ma12": 800208,
+    "close": 551000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/267260/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 47회"
+   ]
+  },
+  {
+   "code": "055550",
+   "name": "신한지주",
+   "market": "KOSPI",
+   "close": 85900,
+   "change": 0,
+   "changeRate": 0.0,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -75,
+   "organ5AmtEok": 196,
+   "foreign1AmtEok": -35,
+   "organ1AmtEok": 42,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -40358,
+     "oQty": 48883,
+     "fAmtEok": -35,
+     "oAmtEok": 42,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 23230,
+     "oQty": 35111,
+     "fAmtEok": 20,
+     "oAmtEok": 30,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 50447,
+     "oQty": 298,
+     "fAmtEok": 42,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -5279,
+     "oQty": 11552,
+     "fAmtEok": -4,
+     "oAmtEok": 10,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -117576,
+     "oQty": 136796,
+     "fAmtEok": -98,
+     "oAmtEok": 114,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 99350,
+    "bottom": 88750,
+    "spanA": 88750,
+    "spanB": 99350,
+    "tenkan": 87700,
+    "kijun": 89800
+   },
+   "turnover": {
+    "count2000": 21,
+    "maxEok": 3882.7,
+    "todayEok": 248.3,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 85480,
+    "ma20": 96655,
+    "close": 85900,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 95200,
+    "ma12": 94575,
+    "close": 85900,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/055550/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 아래",
+    "2,000억↑ 21회"
+   ]
+  },
+  {
+   "code": "088350",
+   "name": "한화생명",
+   "market": "KOSPI",
+   "close": 4100,
+   "change": 100,
+   "changeRate": 2.5,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -29,
+   "organ5AmtEok": 93,
+   "foreign1AmtEok": 4,
+   "organ1AmtEok": 24,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 107014,
+     "oQty": 589798,
+     "fAmtEok": 4,
+     "oAmtEok": 24,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -94605,
+     "oQty": 310679,
+     "fAmtEok": -4,
+     "oAmtEok": 12,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -432799,
+     "oQty": 704090,
+     "fAmtEok": -17,
+     "oAmtEok": 28,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 120734,
+     "oQty": 106643,
+     "fAmtEok": 5,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -450452,
+     "oQty": 651678,
+     "fAmtEok": -17,
+     "oAmtEok": 25,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 5075,
+    "bottom": 4025,
+    "spanA": 4025,
+    "spanB": 5075,
+    "tenkan": 3812,
+    "kijun": 4238
+   },
+   "turnover": {
+    "count2000": 4,
+    "maxEok": 6625.8,
+    "todayEok": 161.6,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 3839,
+    "ma20": 4696,
+    "close": 4100,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 4613,
+    "ma12": 4555,
+    "close": 4100,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/088350/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 4회"
+   ]
+  },
+  {
+   "code": "000810",
+   "name": "삼성화재",
+   "market": "KOSPI",
+   "close": 599000,
+   "change": 2000,
+   "changeRate": 0.34,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 1,
+   "oDays": 5,
+   "bothDays": 1,
+   "foreign5AmtEok": -128,
+   "organ5AmtEok": 197,
+   "foreign1AmtEok": -15,
+   "organ1AmtEok": 25,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -2484,
+     "oQty": 4172,
+     "fAmtEok": -15,
+     "oAmtEok": 25,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -7235,
+     "oQty": 9895,
+     "fAmtEok": -43,
+     "oAmtEok": 59,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -2282,
+     "oQty": 3723,
+     "fAmtEok": -13,
+     "oAmtEok": 22,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 1795,
+     "oQty": 1258,
+     "fAmtEok": 11,
+     "oAmtEok": 7,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -11937,
+     "oQty": 14713,
+     "fAmtEok": -68,
+     "oAmtEok": 84,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 610500,
+    "bottom": 584250,
+    "spanA": 584250,
+    "spanB": 610500,
+    "tenkan": 571000,
+    "kijun": 597500
+   },
+   "turnover": {
+    "count2000": 3,
+    "maxEok": 3239.6,
+    "todayEok": 331.2,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 561000,
+    "ma20": 606900,
+    "close": 599000,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 620200,
+    "ma12": 571042,
+    "close": 599000,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/000810/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 3회",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "006260",
+   "name": "LS",
+   "market": "KOSPI",
+   "close": 237500,
+   "change": -500,
+   "changeRate": -0.21,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 2,
+   "oDays": 5,
+   "bothDays": 2,
+   "foreign5AmtEok": -92,
+   "organ5AmtEok": 202,
+   "foreign1AmtEok": -22,
+   "organ1AmtEok": 56,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -9381,
+     "oQty": 23674,
+     "fAmtEok": -22,
+     "oAmtEok": 56,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -29307,
+     "oQty": 45274,
+     "fAmtEok": -70,
+     "oAmtEok": 108,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 247,
+     "oQty": 1900,
+     "fAmtEok": 1,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 1684,
+     "oQty": 3935,
+     "fAmtEok": 4,
+     "oAmtEok": 9,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -2401,
+     "oQty": 11255,
+     "fAmtEok": -5,
+     "oAmtEok": 25,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 252350,
+    "bottom": 192450,
+    "spanA": 192450,
+    "spanB": 252350,
+    "tenkan": 182800,
+    "kijun": 202100
+   },
+   "turnover": {
+    "count2000": 3,
+    "maxEok": 2764.1,
+    "todayEok": 291.7,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 212640,
+    "ma20": 249890,
+    "close": 237500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 248120,
+    "ma12": 295133,
+    "close": 237500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/006260/total",
+   "badges": [
+    "외인 2/5일↑",
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 3회"
+   ]
+  },
+  {
+   "code": "009540",
+   "name": "HD한국조선해양",
+   "market": "KOSPI",
+   "close": 271500,
+   "change": -3000,
+   "changeRate": -1.09,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 1,
+   "oDays": 5,
+   "bothDays": 1,
+   "foreign5AmtEok": -242,
+   "organ5AmtEok": 297,
+   "foreign1AmtEok": -35,
+   "organ1AmtEok": 20,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -12721,
+     "oQty": 7261,
+     "fAmtEok": -35,
+     "oAmtEok": 20,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -33325,
+     "oQty": 31911,
+     "fAmtEok": -91,
+     "oAmtEok": 88,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -21809,
+     "oQty": 33349,
+     "fAmtEok": -58,
+     "oAmtEok": 89,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -25017,
+     "oQty": 17158,
+     "fAmtEok": -66,
+     "oAmtEok": 45,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 3054,
+     "oQty": 21626,
+     "fAmtEok": 8,
+     "oAmtEok": 55,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 297250,
+    "bottom": 242125,
+    "spanA": 242125,
+    "spanB": 297250,
+    "tenkan": 235750,
+    "kijun": 248500
+   },
+   "turnover": {
+    "count2000": 3,
+    "maxEok": 2447.4,
+    "todayEok": 190.7,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 251500,
+    "ma20": 289950,
+    "close": 271500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 282400,
+    "ma12": 353208,
+    "close": 271500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/009540/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 3회"
+   ]
+  },
+  {
+   "code": "083650",
+   "name": "비에이치아이",
+   "market": "KOSDAQ",
+   "close": 46600,
+   "change": -1150,
+   "changeRate": -2.41,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 1,
+   "oDays": 5,
+   "bothDays": 1,
+   "foreign5AmtEok": -117,
+   "organ5AmtEok": 140,
+   "foreign1AmtEok": -13,
+   "organ1AmtEok": 3,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -26836,
+     "oQty": 7314,
+     "fAmtEok": -13,
+     "oAmtEok": 3,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -115319,
+     "oQty": 113215,
+     "fAmtEok": -55,
+     "oAmtEok": 54,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -87602,
+     "oQty": 133344,
+     "fAmtEok": -39,
+     "oAmtEok": 60,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -39142,
+     "oQty": 26902,
+     "fAmtEok": -16,
+     "oAmtEok": 11,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 15148,
+     "oQty": 30792,
+     "fAmtEok": 6,
+     "oAmtEok": 12,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 51950,
+    "bottom": 39475,
+    "spanA": 39475,
+    "spanB": 51950,
+    "tenkan": 37200,
+    "kijun": 41750
+   },
+   "turnover": {
+    "count2000": 3,
+    "maxEok": 5157.5,
+    "todayEok": 130.1,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 40070,
+    "ma20": 49482,
+    "close": 46600,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 49910,
+    "ma12": 64388,
+    "close": 46600,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/083650/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안",
+    "2,000억↑ 3회"
+   ]
+  },
+  {
+   "code": "071050",
+   "name": "한국금융지주",
+   "market": "KOSPI",
+   "close": 150600,
+   "change": 1900,
+   "changeRate": 1.28,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -117,
+   "organ5AmtEok": 176,
+   "foreign1AmtEok": -38,
+   "organ1AmtEok": 27,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -25235,
+     "oQty": 18136,
+     "fAmtEok": -38,
+     "oAmtEok": 27,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -14098,
+     "oQty": 29211,
+     "fAmtEok": -21,
+     "oAmtEok": 43,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -22164,
+     "oQty": 19802,
+     "fAmtEok": -32,
+     "oAmtEok": 28,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -3500,
+     "oQty": 34061,
+     "fAmtEok": -5,
+     "oAmtEok": 50,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -14968,
+     "oQty": 19746,
+     "fAmtEok": -21,
+     "oAmtEok": 28,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 154950,
+    "bottom": 129900,
+    "spanA": 129900,
+    "spanB": 154950,
+    "tenkan": 122350,
+    "kijun": 137450
+   },
+   "turnover": {
+    "count2000": 1,
+    "maxEok": 2330.4,
+    "todayEok": 208.9,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 147700,
+    "ma20": 161945,
+    "close": 150600,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 165700,
+    "ma12": 200833,
+    "close": 150600,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/071050/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안"
+   ]
+  },
+  {
+   "code": "031980",
+   "name": "피에스케이홀딩스",
+   "market": "KOSDAQ",
+   "close": 157700,
+   "change": 3000,
+   "changeRate": 1.94,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "O_5D",
+   "grades": [
+    "O_5D"
+   ],
+   "fDays": 0,
+   "oDays": 5,
+   "bothDays": 0,
+   "foreign5AmtEok": -175,
+   "organ5AmtEok": 311,
+   "foreign1AmtEok": -35,
+   "organ1AmtEok": 54,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -22071,
+     "oQty": 34477,
+     "fAmtEok": -35,
+     "oAmtEok": 54,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -32236,
+     "oQty": 21173,
+     "fAmtEok": -50,
+     "oAmtEok": 33,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -12192,
+     "oQty": 16807,
+     "fAmtEok": -19,
+     "oAmtEok": 26,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -26979,
+     "oQty": 79899,
+     "fAmtEok": -45,
+     "oAmtEok": 133,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -18030,
+     "oQty": 44755,
+     "fAmtEok": -26,
+     "oAmtEok": 65,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 166750,
+    "bottom": 146975,
+    "spanA": 146975,
+    "spanB": 166750,
+    "tenkan": 135700,
+    "kijun": 158250
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 996.5,
+    "todayEok": 206.0,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 141060,
+    "ma20": 150935,
+    "close": 157700,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 158420,
+    "ma12": 128508,
+    "close": 157700,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/031980/total",
+   "badges": [
+    "기관 5일↑",
+    "구름대 안",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "125490",
+   "name": "한라캐스트",
+   "market": "KOSDAQ",
+   "close": 14850,
+   "change": 740,
+   "changeRate": 5.24,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 4,
+   "bothDays": 4,
+   "foreign5AmtEok": 54,
+   "organ5AmtEok": 11,
+   "foreign1AmtEok": 37,
+   "organ1AmtEok": 2,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 247514,
+     "oQty": 15415,
+     "fAmtEok": 37,
+     "oAmtEok": 2,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 51368,
+     "oQty": 5993,
+     "fAmtEok": 7,
+     "oAmtEok": 1,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -109704,
+     "oQty": -50815,
+     "fAmtEok": -15,
+     "oAmtEok": -7,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 151223,
+     "oQty": 16896,
+     "fAmtEok": 23,
+     "oAmtEok": 3,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 12919,
+     "oQty": 85172,
+     "fAmtEok": 2,
+     "oAmtEok": 12,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 10915,
+    "bottom": 9458,
+    "spanA": 9458,
+    "spanB": 10915,
+    "tenkan": 9055,
+    "kijun": 9860
+   },
+   "turnover": {
+    "count2000": 10,
+    "maxEok": 4939.1,
+    "todayEok": 405.1,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 13728,
+    "ma20": 11564,
+    "close": 14850,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 12018,
+    "ma12": 13608,
+    "close": 14850,
+    "bars": 17
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/125490/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 4/5일",
+    "구름대 위",
+    "2,000억↑ 10회",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "027410",
+   "name": "BGF",
+   "market": "KOSPI",
+   "close": 5890,
+   "change": 370,
+   "changeRate": 6.7,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 4,
+   "bothDays": 4,
+   "foreign5AmtEok": 10,
+   "organ5AmtEok": 13,
+   "foreign1AmtEok": 5,
+   "organ1AmtEok": 6,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 88442,
+     "oQty": 107002,
+     "fAmtEok": 5,
+     "oAmtEok": 6,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 28420,
+     "oQty": 40434,
+     "fAmtEok": 2,
+     "oAmtEok": 2,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 54331,
+     "oQty": 69547,
+     "fAmtEok": 3,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 27286,
+     "oQty": 28821,
+     "fAmtEok": 1,
+     "oAmtEok": 1,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -11519,
+     "oQty": -465,
+     "fAmtEok": -1,
+     "oAmtEok": 0,
+     "fBuy": false,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 3708,
+    "bottom": 3602,
+    "spanA": 3602,
+    "spanB": 3708,
+    "tenkan": 3602,
+    "kijun": 3602
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 266.6,
+    "todayEok": 52.7,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 4355,
+    "ma20": 3874,
+    "close": 5890,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 4105,
+    "ma12": 4255,
+    "close": 5890,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/027410/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 4/5일",
+    "구름대 위",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "064400",
+   "name": "LG씨엔에스",
+   "market": "KOSPI",
+   "close": 104700,
+   "change": 7200,
+   "changeRate": 7.38,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": 887,
+   "organ5AmtEok": 545,
+   "foreign1AmtEok": 483,
+   "organ1AmtEok": 355,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 461736,
+     "oQty": 338684,
+     "fAmtEok": 483,
+     "oAmtEok": 355,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 151115,
+     "oQty": -32392,
+     "fAmtEok": 147,
+     "oAmtEok": -32,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 36452,
+     "oQty": 21140,
+     "fAmtEok": 35,
+     "oAmtEok": 21,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 321640,
+     "oQty": 62449,
+     "fAmtEok": 319,
+     "oAmtEok": 62,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -100232,
+     "oQty": 143090,
+     "fAmtEok": -97,
+     "oAmtEok": 139,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 74375,
+    "bottom": 71850,
+    "spanA": 74375,
+    "spanB": 71850,
+    "tenkan": 76900,
+    "kijun": 71850
+   },
+   "turnover": {
+    "count2000": 31,
+    "maxEok": 15928.2,
+    "todayEok": 2842.6,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 90060,
+    "ma20": 76805,
+    "close": 104700,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 79380,
+    "ma12": 76417,
+    "close": 104700,
+    "bars": 23
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/064400/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "2,000억↑ 31회",
+    "주봉↑",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "047050",
+   "name": "포스코인터내셔널",
+   "market": "KOSPI",
+   "close": 53400,
+   "change": -2200,
+   "changeRate": -3.96,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 102,
+   "organ5AmtEok": 67,
+   "foreign1AmtEok": 34,
+   "organ1AmtEok": 1,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 63164,
+     "oQty": 1045,
+     "fAmtEok": 34,
+     "oAmtEok": 1,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 63929,
+     "oQty": 228190,
+     "fAmtEok": 36,
+     "oAmtEok": 127,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 16619,
+     "oQty": -69744,
+     "fAmtEok": 8,
+     "oAmtEok": -34,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -14472,
+     "oQty": -61388,
+     "fAmtEok": -7,
+     "oAmtEok": -30,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 61631,
+     "oQty": 5062,
+     "fAmtEok": 31,
+     "oAmtEok": 3,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 52900,
+    "bottom": 50762,
+    "spanA": 50762,
+    "spanB": 52900,
+    "tenkan": 49425,
+    "kijun": 52100
+   },
+   "turnover": {
+    "count2000": 3,
+    "maxEok": 20585.4,
+    "todayEok": 181.5,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 51430,
+    "ma20": 52640,
+    "close": 53400,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 52330,
+    "ma12": 60017,
+    "close": 53400,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/047050/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "2,000억↑ 3회"
+   ]
+  },
+  {
+   "code": "218410",
+   "name": "RFHIC",
+   "market": "KOSDAQ",
+   "close": 89900,
+   "change": 3700,
+   "changeRate": 4.29,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": 91,
+   "organ5AmtEok": 88,
+   "foreign1AmtEok": 1,
+   "organ1AmtEok": 73,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 864,
+     "oQty": 81242,
+     "fAmtEok": 1,
+     "oAmtEok": 73,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 20869,
+     "oQty": 13831,
+     "fAmtEok": 18,
+     "oAmtEok": 12,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 83384,
+     "oQty": -89436,
+     "fAmtEok": 67,
+     "oAmtEok": -71,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -25000,
+     "oQty": 75348,
+     "fAmtEok": -21,
+     "oAmtEok": 64,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 31625,
+     "oQty": 12285,
+     "fAmtEok": 26,
+     "oAmtEok": 10,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 49500,
+    "bottom": 47275,
+    "spanA": 47275,
+    "spanB": 49500,
+    "tenkan": 47800,
+    "kijun": 46750
+   },
+   "turnover": {
+    "count2000": 1,
+    "maxEok": 2564.5,
+    "todayEok": 415.7,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 74940,
+    "ma20": 57415,
+    "close": 89900,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 63330,
+    "ma12": 65550,
+    "close": 89900,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/218410/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "0039P0",
+   "name": "매드업",
+   "market": "KOSDAQ",
+   "close": 12920,
+   "change": -1320,
+   "changeRate": -9.27,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": 12,
+   "organ5AmtEok": 38,
+   "foreign1AmtEok": 1,
+   "organ1AmtEok": 4,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 11180,
+     "oQty": 33352,
+     "fAmtEok": 1,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 82141,
+     "oQty": -3029,
+     "fAmtEok": 12,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 17913,
+     "oQty": 26746,
+     "fAmtEok": 3,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 11373,
+     "oQty": 43930,
+     "fAmtEok": 2,
+     "oAmtEok": 6,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -39181,
+     "oQty": 164217,
+     "fAmtEok": -6,
+     "oAmtEok": 24,
+     "fBuy": false,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 7595,
+    "bottom": 6602,
+    "spanA": 6602,
+    "spanB": 7595,
+    "tenkan": 6625,
+    "kijun": 6580
+   },
+   "turnover": {
+    "count2000": 1,
+    "maxEok": 7325.7,
+    "todayEok": 144.2,
+    "window": 121,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": true,
+    "ma5": 11764,
+    "ma20": 8338,
+    "close": 12920,
+    "bars": 26
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 8706,
+    "ma12": null,
+    "close": 12920,
+    "bars": 6
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/0039P0/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "주봉↑"
+   ]
+  },
+  {
+   "code": "036460",
+   "name": "한국가스공사",
+   "market": "KOSPI",
+   "close": 37550,
+   "change": 200,
+   "changeRate": 0.54,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 146,
+   "organ5AmtEok": 154,
+   "foreign1AmtEok": 57,
+   "organ1AmtEok": 38,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 152194,
+     "oQty": 100146,
+     "fAmtEok": 57,
+     "oAmtEok": 38,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 111885,
+     "oQty": 197944,
+     "fAmtEok": 42,
+     "oAmtEok": 74,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 176636,
+     "oQty": -1283,
+     "fAmtEok": 65,
+     "oAmtEok": 0,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 68756,
+     "oQty": 126531,
+     "fAmtEok": 25,
+     "oAmtEok": 46,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -121112,
+     "oQty": -11519,
+     "fAmtEok": -43,
+     "oAmtEok": -4,
+     "fBuy": false,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": true,
+    "top": 37388,
+    "bottom": 36700,
+    "spanA": 37388,
+    "spanB": 36700,
+    "tenkan": 37500,
+    "kijun": 37275
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 799.7,
+    "todayEok": 122.4,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 36050,
+    "ma20": 36272,
+    "close": 37550,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 36530,
+    "ma12": 36662,
+    "close": 37550,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/036460/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 돌파"
+   ]
+  },
+  {
+   "code": "204270",
+   "name": "제이앤티씨",
+   "market": "KOSDAQ",
+   "close": 24250,
+   "change": -150,
+   "changeRate": -0.61,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 3,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 12,
+   "organ5AmtEok": 20,
+   "foreign1AmtEok": -35,
+   "organ1AmtEok": 0,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -146098,
+     "oQty": -410,
+     "fAmtEok": -35,
+     "oAmtEok": 0,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -43426,
+     "oQty": -15990,
+     "fAmtEok": -11,
+     "oAmtEok": -4,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 150660,
+     "oQty": 17811,
+     "fAmtEok": 36,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 68860,
+     "oQty": 61061,
+     "fAmtEok": 17,
+     "oAmtEok": 15,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 24183,
+     "oQty": 24261,
+     "fAmtEok": 5,
+     "oAmtEok": 5,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "ABOVE",
+    "breakout": false,
+    "top": 20730,
+    "bottom": 18628,
+    "spanA": 18628,
+    "spanB": 20730,
+    "tenkan": 19075,
+    "kijun": 18180
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 1104.8,
+    "todayEok": 169.6,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 19390,
+    "ma20": 20022,
+    "close": 24250,
+    "bars": 60
+   },
+   "monthly": {
+    "up": true,
+    "ma5": 19954,
+    "ma12": 19478,
+    "close": 24250,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/204270/total",
+   "badges": [
+    "외인 3/5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 위",
+    "월봉↑"
+   ]
+  },
+  {
+   "code": "047040",
+   "name": "대우건설",
+   "market": "KOSPI",
+   "close": 11930,
+   "change": 60,
+   "changeRate": 0.51,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 3,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 87,
+   "organ5AmtEok": 20,
+   "foreign1AmtEok": 29,
+   "organ1AmtEok": 10,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 245464,
+     "oQty": 86437,
+     "fAmtEok": 29,
+     "oAmtEok": 10,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 295808,
+     "oQty": 170264,
+     "fAmtEok": 35,
+     "oAmtEok": 20,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -20082,
+     "oQty": -86534,
+     "fAmtEok": -2,
+     "oAmtEok": -10,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 234777,
+     "oQty": 40110,
+     "fAmtEok": 27,
+     "oAmtEok": 5,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": -20279,
+     "oQty": -41736,
+     "fAmtEok": -2,
+     "oAmtEok": -5,
+     "fBuy": false,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 15550,
+    "bottom": 11858,
+    "spanA": 11858,
+    "spanB": 15550,
+    "tenkan": 11115,
+    "kijun": 12600
+   },
+   "turnover": {
+    "count2000": 72,
+    "maxEok": 31062.4,
+    "todayEok": 282.5,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 11434,
+    "ma20": 14556,
+    "close": 11930,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 13914,
+    "ma12": 16088,
+    "close": 11930,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/047040/total",
+   "badges": [
+    "외인 3/5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 안",
+    "2,000억↑ 72회"
+   ]
+  },
+  {
+   "code": "080220",
+   "name": "제주반도체",
+   "market": "KOSDAQ",
+   "close": 49900,
+   "change": -400,
+   "changeRate": -0.8,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 3,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": -56,
+   "organ5AmtEok": 5,
+   "foreign1AmtEok": 14,
+   "organ1AmtEok": 2,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 28960,
+     "oQty": 4028,
+     "fAmtEok": 14,
+     "oAmtEok": 2,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": -47437,
+     "oQty": 2987,
+     "fAmtEok": -24,
+     "oAmtEok": 2,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -180580,
+     "oQty": -49037,
+     "fAmtEok": -91,
+     "oAmtEok": -25,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 24704,
+     "oQty": 42721,
+     "fAmtEok": 13,
+     "oAmtEok": 23,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 60300,
+     "oQty": 6167,
+     "fAmtEok": 32,
+     "oAmtEok": 3,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 71450,
+    "bottom": 60662,
+    "spanA": 60662,
+    "spanB": 71450,
+    "tenkan": 59025,
+    "kijun": 62300
+   },
+   "turnover": {
+    "count2000": 64,
+    "maxEok": 14811.0,
+    "todayEok": 179.7,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 52320,
+    "ma20": 66418,
+    "close": 49900,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 65160,
+    "ma12": 64525,
+    "close": 49900,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/080220/total",
+   "badges": [
+    "외인 3/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 아래",
+    "2,000억↑ 64회"
+   ]
+  },
+  {
+   "code": "196170",
+   "name": "알테오젠",
+   "market": "KOSDAQ",
+   "close": 176600,
+   "change": -4800,
+   "changeRate": -2.65,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": 216,
+   "organ5AmtEok": 168,
+   "foreign1AmtEok": 44,
+   "organ1AmtEok": -39,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 24817,
+     "oQty": -21852,
+     "fAmtEok": 44,
+     "oAmtEok": -39,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 54545,
+     "oQty": 9469,
+     "fAmtEok": 99,
+     "oAmtEok": 17,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 12584,
+     "oQty": 16219,
+     "fAmtEok": 23,
+     "oAmtEok": 29,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -13230,
+     "oQty": 7316,
+     "fAmtEok": -24,
+     "oAmtEok": 13,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 40122,
+     "oQty": 80318,
+     "fAmtEok": 74,
+     "oAmtEok": 148,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 233000,
+    "bottom": 186700,
+    "spanA": 186700,
+    "spanB": 233000,
+    "tenkan": 175400,
+    "kijun": 198000
+   },
+   "turnover": {
+    "count2000": 61,
+    "maxEok": 26825.9,
+    "todayEok": 465.6,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 180400,
+    "ma20": 231740,
+    "close": 176600,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 228500,
+    "ma12": 259935,
+    "close": 176600,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/196170/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 아래",
+    "2,000억↑ 61회"
+   ]
+  },
+  {
+   "code": "079550",
+   "name": "LIG디펜스앤에어로스페이스",
+   "market": "KOSPI",
+   "close": 429500,
+   "change": -9000,
+   "changeRate": -2.05,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": 297,
+   "organ5AmtEok": 256,
+   "foreign1AmtEok": 37,
+   "organ1AmtEok": 42,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 8531,
+     "oQty": 9821,
+     "fAmtEok": 37,
+     "oAmtEok": 42,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 3990,
+     "oQty": 354,
+     "fAmtEok": 17,
+     "oAmtEok": 2,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -6489,
+     "oQty": 43662,
+     "fAmtEok": -28,
+     "oAmtEok": 187,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 55837,
+     "oQty": 6949,
+     "fAmtEok": 235,
+     "oAmtEok": 29,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 9097,
+     "oQty": -957,
+     "fAmtEok": 36,
+     "oAmtEok": -4,
+     "fBuy": true,
+     "oBuy": false
+    }
+   ],
+   "cloud": {
+    "status": "IN",
+    "breakout": false,
+    "top": 530000,
+    "bottom": 387250,
+    "spanA": 387250,
+    "spanB": 530000,
+    "tenkan": 335000,
+    "kijun": 439500
+   },
+   "turnover": {
+    "count2000": 53,
+    "maxEok": 15391.3,
+    "todayEok": 304.0,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 422300,
+    "ma20": 548875,
+    "close": 429500,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 529900,
+    "ma12": 617583,
+    "close": 429500,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/079550/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 안",
+    "2,000억↑ 53회"
+   ]
+  },
+  {
+   "code": "010140",
+   "name": "삼성중공업",
+   "market": "KOSPI",
+   "close": 15900,
+   "change": -290,
+   "changeRate": -1.79,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 3,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": 10,
+   "organ5AmtEok": 181,
+   "foreign1AmtEok": -38,
+   "organ1AmtEok": -36,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -241250,
+     "oQty": -226341,
+     "fAmtEok": -38,
+     "oAmtEok": -36,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 136987,
+     "oQty": 330985,
+     "fAmtEok": 22,
+     "oAmtEok": 54,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -326851,
+     "oQty": 587836,
+     "fAmtEok": -52,
+     "oAmtEok": 94,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 85113,
+     "oQty": 91793,
+     "fAmtEok": 14,
+     "oAmtEok": 15,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 399709,
+     "oQty": 338320,
+     "fAmtEok": 64,
+     "oAmtEok": 54,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 18805,
+    "bottom": 16622,
+    "spanA": 16622,
+    "spanB": 18805,
+    "tenkan": 16195,
+    "kijun": 17050
+   },
+   "turnover": {
+    "count2000": 40,
+    "maxEok": 8321.1,
+    "todayEok": 256.8,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 15538,
+    "ma20": 18170,
+    "close": 15900,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 17528,
+    "ma12": 22953,
+    "close": 15900,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/010140/total",
+   "badges": [
+    "외인 3/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 아래",
+    "2,000억↑ 40회"
+   ]
+  },
+  {
+   "code": "263750",
+   "name": "펄어비스",
+   "market": "KOSDAQ",
+   "close": 29050,
+   "change": -100,
+   "changeRate": -0.34,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 3,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": 43,
+   "organ5AmtEok": 21,
+   "foreign1AmtEok": 1,
+   "organ1AmtEok": 2,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": 2610,
+     "oQty": 5331,
+     "fAmtEok": 1,
+     "oAmtEok": 2,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 30720,
+     "oQty": 15723,
+     "fAmtEok": 9,
+     "oAmtEok": 5,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": -11225,
+     "oQty": -29085,
+     "fAmtEok": -3,
+     "oAmtEok": -8,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": -24941,
+     "oQty": 8353,
+     "fAmtEok": -7,
+     "oAmtEok": 2,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 147614,
+     "oQty": 67870,
+     "fAmtEok": 43,
+     "oAmtEok": 20,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 31875,
+    "bottom": 30700,
+    "spanA": 30700,
+    "spanB": 31875,
+    "tenkan": 30200,
+    "kijun": 31200
+   },
+   "turnover": {
+    "count2000": 6,
+    "maxEok": 5058.6,
+    "todayEok": 21.8,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 30740,
+    "ma20": 32258,
+    "close": 29050,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 31820,
+    "ma12": 42571,
+    "close": 29050,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/263750/total",
+   "badges": [
+    "외인 3/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 아래",
+    "2,000억↑ 6회"
+   ]
+  },
+  {
+   "code": "028300",
+   "name": "HLB",
+   "market": "KOSDAQ",
+   "close": 28200,
+   "change": -400,
+   "changeRate": -1.4,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 3,
+   "bothDays": 3,
+   "foreign5AmtEok": 36,
+   "organ5AmtEok": 32,
+   "foreign1AmtEok": -3,
+   "organ1AmtEok": -8,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -9412,
+     "oQty": -26764,
+     "fAmtEok": -3,
+     "oAmtEok": -8,
+     "fBuy": false,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 17084,
+     "oQty": 19274,
+     "fAmtEok": 5,
+     "oAmtEok": 6,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 13380,
+     "oQty": -26571,
+     "fAmtEok": 4,
+     "oAmtEok": -8,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 49603,
+     "oQty": 102304,
+     "fAmtEok": 14,
+     "oAmtEok": 30,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 56625,
+     "oQty": 42775,
+     "fAmtEok": 16,
+     "oAmtEok": 12,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 38625,
+    "bottom": 32662,
+    "spanA": 32662,
+    "spanB": 38625,
+    "tenkan": 29025,
+    "kijun": 36300
+   },
+   "turnover": {
+    "count2000": 4,
+    "maxEok": 5203.5,
+    "todayEok": 41.4,
+    "window": 260,
+    "ok2000": true
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 28760,
+    "ma20": 34342,
+    "close": 28200,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 35470,
+    "ma12": 44121,
+    "close": 28200,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/028300/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 3/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 아래",
+    "2,000억↑ 4회"
+   ]
+  },
+  {
+   "code": "030200",
+   "name": "KT",
+   "market": "KOSPI",
+   "close": 47600,
+   "change": 200,
+   "changeRate": 0.42,
+   "high15": false,
+   "flowDate": "2026-12-24",
+   "grade": "DUAL_FLOW_5D",
+   "grades": [
+    "DUAL_FLOW_5D"
+   ],
+   "fDays": 4,
+   "oDays": 4,
+   "bothDays": 3,
+   "foreign5AmtEok": 33,
+   "organ5AmtEok": 32,
+   "foreign1AmtEok": -6,
+   "organ1AmtEok": 14,
+   "flowDays": [
+    {
+     "date": "2026-12-24",
+     "fQty": -13574,
+     "oQty": 29696,
+     "fAmtEok": -6,
+     "oAmtEok": 14,
+     "fBuy": false,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-23",
+     "fQty": 17908,
+     "oQty": 23074,
+     "fAmtEok": 8,
+     "oAmtEok": 11,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-22",
+     "fQty": 29414,
+     "oQty": 12355,
+     "fAmtEok": 14,
+     "oAmtEok": 6,
+     "fBuy": true,
+     "oBuy": true
+    },
+    {
+     "date": "2026-12-21",
+     "fQty": 23271,
+     "oQty": -5879,
+     "fAmtEok": 11,
+     "oAmtEok": -3,
+     "fBuy": true,
+     "oBuy": false
+    },
+    {
+     "date": "2026-12-18",
+     "fQty": 12372,
+     "oQty": 8052,
+     "fAmtEok": 6,
+     "oAmtEok": 4,
+     "fBuy": true,
+     "oBuy": true
+    }
+   ],
+   "cloud": {
+    "status": "BELOW",
+    "breakout": false,
+    "top": 50075,
+    "bottom": 49700,
+    "spanA": 49700,
+    "spanB": 50075,
+    "tenkan": 50150,
+    "kijun": 49250
+   },
+   "turnover": {
+    "count2000": 0,
+    "maxEok": 832.1,
+    "todayEok": 145.0,
+    "window": 260,
+    "ok2000": false
+   },
+   "weekly": {
+    "up": false,
+    "ma5": 45700,
+    "ma20": 49895,
+    "close": 47600,
+    "bars": 60
+   },
+   "monthly": {
+    "up": false,
+    "ma5": 48740,
+    "ma12": 53608,
+    "close": 47600,
+    "bars": 36
+   },
+   "isTop": false,
+   "chartOk": true,
+   "naverUrl": "https://m.stock.naver.com/domestic/stock/030200/total",
+   "badges": [
+    "외인 4/5일↑",
+    "기관 4/5일↑",
+    "쌍끌이 3/5일",
+    "구름대 아래"
+   ]
+  }
+ ]
+}

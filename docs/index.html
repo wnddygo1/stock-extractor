@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>수급 종목 추출기</title>
+  <meta name="description" content="매일 외국인·기관 수급(5거래일 연속·초입 2~3일째)과 차트 조건(일목 구름대·52주 거래대금·주월봉 추세)으로 국내 주식 종목을 정리하고, 5분봉 매수·일봉 A+B·5분봉 A+B 조건별 표를 날짜별로 쌓아 보여 줍니다.">
+  <meta name="theme-color" content="#0b1d3a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2f5fb" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="종목추출기">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <script>
+    // 화면이 그려지기 전에 다크/라이트 테마를 정한다 (기본: 아이폰 설정을 따라감)
+    (function () {
+      try {
+        var saved = localStorage.getItem('stock-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="icons/icon.svg" width="44" height="44" alt="">
+      <div class="brand-text">
+        <h1>수급 종목 추출기</h1>
+        <p class="sub" id="baseDateLabel">불러오는 중…</p>
+      </div>
+    </div>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="다크·라이트 화면 전환" title="다크·라이트 화면 전환">🌙</button>
+  </header>
+
+  <main class="wrap">
+    <div id="banner" class="banner" role="status" hidden></div>
+
+    <section class="market-grid" id="marketGrid" aria-label="시장 지수" hidden></section>
+
+    <section class="panel news-panel" id="newsPanel" aria-label="오늘의 시황" hidden>
+      <h2><span class="h-bar"></span>오늘의 시황</h2>
+      <ul class="news-list" id="newsList"></ul>
+      <div id="newsMore" class="news-more"></div>
+    </section>
+
+    <section class="summary" id="summaryBar" aria-label="오늘 요약"></section>
+
+    <section id="notes" class="notes" aria-label="참고 사항" hidden></section>
+
+    <div class="controls">
+      <div class="date-row">
+        <label for="dateSelect">날짜</label>
+        <select id="dateSelect" aria-label="결과 날짜 선택"></select>
+        <span class="date-hint" id="dateHint"></span>
+      </div>
+      <div class="view-tabs" id="viewTabs" role="tablist" aria-label="보기 방식">
+        <button type="button" class="view-tab" id="tabCards" role="tab" aria-selected="true" aria-controls="stockList" data-view="cards">종목 카드</button>
+        <button type="button" class="view-tab" id="tabTables" role="tab" aria-selected="false" aria-controls="condTables" data-view="tables">📊 조건별 표</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="종목 필터"></div>
+    </div>
+
+    <section id="loading" class="loading" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>종목 데이터를 불러오는 중…</p>
+    </section>
+
+    <section id="stockList" class="stock-list" aria-live="polite"></section>
+
+    <section id="condTables" class="cond-tables" aria-live="polite" hidden></section>
+
+    <section id="emptyState" class="empty" hidden>
+      <p class="empty-emoji">🔍</p>
+      <p id="emptyText">조건에 맞는 종목이 없어요.</p>
+      <p class="empty-sub" id="emptySub">다른 필터를 눌러 보세요.</p>
+    </section>
+
+    <footer class="foot">
+      <p id="criteriaText"></p>
+      <p class="disclaimer">이 앱은 네이버 금융 공개 데이터를 자동으로 정리한 <b>참고 자료</b>이며, 어떤 종목도 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>
+      <p id="updatedText" class="updated"></p>
+    </footer>
+  </main>
+
+  <noscript>
+    <p style="padding:20px;text-align:center">이 앱을 보려면 브라우저에서 JavaScript를 켜 주세요.</p>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

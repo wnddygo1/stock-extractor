@@ -1,0 +1,25 @@
+{
+ "updatedAt": "2026-12-28T09:47:51+09:00",
+ "dates": [
+  {
+   "date": "2026-12-28",
+   "flowDate": "2026-12-24",
+   "count": 125,
+   "earlyCount": 14,
+   "topCount": 0,
+   "condCounts": {
+    "5m_buy": 12,
+    "day_ab": 9,
+    "5m_ab": 12
+   },
+   "generatedAt": "2026-12-28T09:47:51+09:00"
+  },
+  {
+   "date": "2026-12-24",
+   "flowDate": "2026-12-24",
+   "count": 68,
+   "topCount": 1,
+   "generatedAt": "2026-12-28T07:44:40+09:00"
+  }
+ ]
+}
