@@ -26,8 +26,11 @@
        - day_ab : 일봉 CROSSUP(C, A=피봇 R2) AND CROSSUP(C, B=기준선 26)
        - 5m_ab  : 5분봉 당일 CROSSUP(C, A=피봇 R2) AND CROSSUP(C, B=기준선 26)
        (ETF·ETN·스팩·우선주는 제외)
-  6) docs/data/latest.json, docs/data/history/{기준일}.json, docs/data/index.json 로 저장한다.
-  7) 환경변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID 가 있으면 텔레그램으로 요약을 보낸다.
+  6) v4.1: 주요 종목(급등·상한가·초입 수급·조건표 ②③)마다 네이버 모바일 증권 '종목 뉴스'에서
+     최신 뉴스 1건(title·url·date·source)을 찾아 news 필드로 붙인다.
+     (중복 코드 캐싱 + 병렬 조회 + 4초 타임아웃, 실패·없음이면 null)
+  7) docs/data/latest.json, docs/data/history/{기준일}.json, docs/data/index.json 로 저장한다.
+  8) 환경변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID 가 있으면 텔레그램으로 요약을 보낸다.
      (없으면 조용히 건너뛴다. --telegram-dry-run 이면 보내지 않고 메시지만 출력한다.)
 
 실행 예
@@ -102,6 +105,12 @@ SURGE_CLOSE_MIN_PCT = 5.0             # 📈 장마감 급등 하한
 SURGE_CLOSE_MAX_PCT = 10.0            # 📈 장마감 급등 상한
 SURGE_CLOSE_TOP_N = 20                # 📈 거래대금 큰 순 상위 20개
 SURGE_LIMIT_UP_MIN_PCT = 29.0         # 🔥 상한가
+
+# v4.1 종목별 최신 뉴스 — 2026-12-30 추가 (네이버 모바일 증권 '종목 뉴스' API)
+STOCK_NEWS_URL = "https://m.stock.naver.com/api/news/stock/{code}?pageSize=20&page=1"
+STOCK_NEWS_TIMEOUT = 4.0              # 요청 1건당 타임아웃(초)
+STOCK_NEWS_WORKERS = 6                # 동시 조회 수
+STOCK_NEWS_TABLE_IDS = ("day_ab", "5m_ab")  # 뉴스를 붙일 조건표(앱 ②③ 탭)
 
 # ETF·ETN·스팩 등 종목이 아닌 상품(또는 우선주)은 조건 스캔에서 뺀다.
 EXCLUDED_NAME_RE = re.compile(
@@ -257,6 +266,126 @@ def fetch_news(limit: int = 5) -> list[dict]:
         p.pop("score", None)
         p.pop("dt", None)
     return picked
+
+
+def _parse_news_dt(dt: str) -> str:
+    """'202612301246' -> '2026-12-30T12:46:00+09:00'"""
+    s = str(dt or "").strip()
+    if len(s) >= 12 and s[:12].isdigit():
+        sec = s[12:14] if len(s) >= 14 and s[12:14].isdigit() else "00"
+        return f"{s[:4]}-{s[4:6]}-{s[6:8]}T{s[8:10]}:{s[10:12]}:{sec}+09:00"
+    return ""
+
+
+def fetch_stock_news(code: str, name: str, timeout: float = STOCK_NEWS_TIMEOUT) -> dict | None:
+    """네이버 모바일 증권 '종목 뉴스'에서 최신 뉴스 1건을 고른다.
+
+    응답은 기사 묶음(그룹) 리스트이고, 각 묶음의 items 안에 기사가 들어 있다.
+      1순위: 제목에 종목명이 들어간 가장 최신 기사
+      2순위: 본문에 종목명이 들어간 가장 최신 기사 (시황 기사 등)
+      3순위: 종목 뉴스 목록의 가장 최신 기사
+    실패하거나 기사가 없으면 None 을 돌려준다(예외를 밖으로 내보내지 않는다).
+    """
+    if not code:
+        return None
+    url = STOCK_NEWS_URL.format(code=urllib.parse.quote(str(code)))
+    try:
+        req = urllib.request.Request(
+            url, headers={**HEADERS_COMMON, "Referer": "https://m.stock.naver.com/", "Accept": "*/*"}
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+    except Exception:  # noqa: BLE001
+        return None
+
+    items: list[dict] = []
+    if isinstance(data, list):
+        for grp in data:
+            if isinstance(grp, dict):
+                items.extend(it for it in (grp.get("items") or []) if isinstance(it, dict))
+    elif isinstance(data, dict):
+        items.extend(it for it in (data.get("items") or []) if isinstance(it, dict))
+    if not items:
+        return None
+    items.sort(key=lambda it: str(it.get("datetime") or ""), reverse=True)
+
+    def to_news(it: dict) -> dict | None:
+        title = html.unescape(str(it.get("titleFull") or it.get("title") or "")).strip()
+        link = str(it.get("mobileNewsUrl") or "").strip()
+        if not title or not link:
+            return None
+        return {
+            "title": title,
+            "url": link,
+            "date": _parse_news_dt(it.get("datetime")),
+            "source": html.unescape(str(it.get("officeName") or "")).strip(),
+        }
+
+    name_key = re.sub(r"\s+", "", name or "")
+    name_base = re.sub(r"(\d?우B?)$", "", name_key)
+    keys = [k for k in (name_key, name_base) if k and len(k) >= 2]
+    if keys:
+        for it in items:
+            title = re.sub(r"\s+", "", html.unescape(str(it.get("titleFull") or it.get("title") or "")))
+            if any(k in title for k in keys):
+                n = to_news(it)
+                if n:
+                    return n
+        for it in items:
+            body = re.sub(r"\s+", "", str(it.get("body") or ""))
+            if any(k in body for k in keys):
+                n = to_news(it)
+                if n:
+                    return n
+    return to_news(items[0])
+
+
+def attach_stock_news(payload: dict) -> dict:
+    """주요 종목 카드(급등·상한가·초입 수급·조건표 ②③)에 최신 뉴스 1건을 붙인다.
+    같은 종목 코드는 한 번만 조회하고(캐시), 결과는 모든 섹션에 같은 값으로 붙는다."""
+    targets: dict[str, str] = {}
+
+    def add(code, name):
+        if code and str(code).strip() and code not in targets:
+            targets[code] = name or ""
+
+    for key in ("intraday_5_7", "close_5_10", "limit_up"):
+        for it in payload.get(key) or []:
+            add(it.get("code"), it.get("name"))
+    for s in payload.get("stocks") or []:
+        if s.get("early_entry"):
+            add(s.get("code"), s.get("name"))
+    for t in ((payload.get("conditionTables") or {}).get("tables") or []):
+        if t.get("id") in STOCK_NEWS_TABLE_IDS:
+            for r in t.get("rows") or []:
+                add(r.get("code"), r.get("name"))
+
+    news_by_code: dict[str, dict | None] = {}
+    if targets:
+        with cf.ThreadPoolExecutor(max_workers=STOCK_NEWS_WORKERS) as ex:
+            fut_map = {ex.submit(fetch_stock_news, code, name): code for code, name in targets.items()}
+            for fut in cf.as_completed(fut_map):
+                code = fut_map[fut]
+                try:
+                    news_by_code[code] = fut.result()
+                except Exception:  # noqa: BLE001
+                    news_by_code[code] = None
+
+    for key in ("intraday_5_7", "close_5_10", "limit_up"):
+        for it in payload.get(key) or []:
+            it["news"] = news_by_code.get(it.get("code"))
+    for s in payload.get("stocks") or []:
+        if s.get("code") in news_by_code:
+            s["news"] = news_by_code.get(s.get("code"))
+    for t in ((payload.get("conditionTables") or {}).get("tables") or []):
+        if t.get("id") in STOCK_NEWS_TABLE_IDS:
+            for r in t.get("rows") or []:
+                r["news"] = news_by_code.get(r.get("code"))
+
+    hit = sum(1 for v in news_by_code.values() if v)
+    stats = {"targets": len(targets), "collected": hit, "missing": len(targets) - hit}
+    print(f"      뉴스 대상 {stats['targets']}종목 → 수집 {stats['collected']} · 없음/실패 {stats['missing']}")
+    return stats
 
 
 # ---------------------------------------------------------------------------
@@ -1749,6 +1878,10 @@ def main() -> int:
         "surgeMeta": surge_meta,
     }
 
+    # 6-2) v4.1 종목별 최신 뉴스 1건 (급등·상한가·초입 수급·조건표 ②③)
+    print("[6/6] 종목별 최신 뉴스 1건 조회")
+    payload["summary"]["stockNews"] = attach_stock_news(payload)
+
     latest_path = data_dir / "latest.json"
     latest_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     hist_path = history_dir / f"{base_date}.json"
@@ -1792,7 +1925,7 @@ def main() -> int:
     index_path.write_text(json.dumps(index_payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
     elapsed = time.time() - t_start
-    print(f"[6/6] 저장 완료 ({elapsed:.1f}초)")
+    print(f"[done] 저장 완료 ({elapsed:.1f}초)")
     print(f"      기준일 {base_date} · 스캔 {len(pool)} → 수급 통과 {len(stocks)} → 🎯 초입 {early_count} → 🔥 최우선 {top_count}")
     print(f"      ⚡ 장중 +5~6.99% {len(intraday_5_7)} · 📈 +5~10% {len(close_5_10)} · 🔥 상한가 {len(limit_up)}")
     for s in (intraday_5_7 + limit_up)[:12]:

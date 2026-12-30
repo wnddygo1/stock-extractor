@@ -1,6 +1,7 @@
-/* 주식 종목 추출기 v4 — 순수 JavaScript (빌드 없음)
+/* 주식 종목 추출기 v4.1 — 순수 JavaScript (빌드 없음)
    데이터: ./data/latest.json, ./data/index.json, ./data/history/{날짜}.json
-   화면: 큰 글씨 탭 5개 (⚡ 장중 5~6.99% · 📈 5~10% · 🔥 상한가 · 🎯 초입 수급 · ②③ A+B 돌파) */
+   화면: 큰 글씨 탭 6개 (⚡ 장중 5~6.99% · 📈 5~10% · 🔥 상한가 · 🎯 초입 수급 · ②③ A+B 돌파 · 📅 날짜별)
+   v4.1: 📅 날짜별 기록(항목 필터·연속 포착 배지) + 자세히 보기의 📰 최신 뉴스 1줄 */
 (function () {
   'use strict';
 
@@ -11,7 +12,11 @@
     index: null,     // data/index.json
     payload: null,   // 현재 보고 있는 날짜의 결과 JSON
     tab: null,       // 선택된 탭 id
-    requestSeq: 0
+    requestSeq: 0,
+    history: {},     // 날짜 -> history/{날짜}.json (📅 날짜별 탭용)
+    historyLoaded: false,
+    historyPromise: null,
+    byDateFilter: 'all'   // 📅 날짜별 탭에서 고른 항목
   };
 
   var TABS = [
@@ -19,8 +24,23 @@
     { id: 'close', label: '📈 5~10%', hint: '등락률 +5~10% · 거래대금 큰 순 20종목' },
     { id: 'limit', label: '🔥 상한가', hint: '등락률 +29% 이상' },
     { id: 'early', label: '🎯 초입 수급', hint: '외인·기관 2~3일째 + 구름대 위(상단 +12% 이내) + 5일 +12% 이하 + 52주 고점 대비 -5% 이하' },
-    { id: 'ab', label: '②③ A+B 돌파', hint: '② 일봉 A(피봇 R2)+B(기준선 26) 동시 돌파 · ③ 5분봉 A+B 동시 돌파' }
+    { id: 'ab', label: '②③ A+B 돌파', hint: '② 일봉 A(피봇 R2)+B(기준선 26) 동시 돌파 · ③ 5분봉 A+B 동시 돌파' },
+    { id: 'byDate', label: '📅 날짜별', hint: '날짜별 기록 — 보고 싶은 항목을 위에서 고르면 날짜별로 쌓아 보여 줍니다.' }
   ];
+
+  // 📅 날짜별 탭 상단 필터 버튼
+  var DATE_FILTERS = [
+    { id: 'all', label: '전체', hint: '날짜별로 모든 항목을 쌓아 보여 줍니다. 위 버튼으로 항목을 고를 수 있어요.' },
+    { id: 'intraday', label: '⚡ 장중 5~6.99%', hint: '⚡ 장중 5~6.99% 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: 'close', label: '📈 5~10%', hint: '📈 5~10% 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: 'limit', label: '🔥 상한가', hint: '🔥 상한가 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: 'early', label: '🎯 초입 수급', hint: '🎯 초입 수급 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: 'day_ab', label: '② 일봉 A+B', hint: '② 일봉 A+B 돌파 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: '5m_ab', label: '③ 5분봉 A+B', hint: '③ 5분봉 A+B 돌파 기록을 날짜별로 쌓아 보여 줍니다.' }
+  ];
+  var DATE_FILTER_IDS = ['intraday', 'close', 'limit', 'early', 'day_ab', '5m_ab'];
+  var DATE_FILTER_LABEL = {};
+  DATE_FILTERS.forEach(function (f) { DATE_FILTER_LABEL[f.id] = f.label; });
 
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -170,6 +190,7 @@
       ret5: it.ret5dPct, from52: it.from52wHighPct,
       count2000: it.turnover2000Count, maxEok: it.turnoverMaxEok,
       early: !!it.earlyEntry, reason: '', extra: [],
+      news: it.news || null, extraBadges: [],
       naverUrl: it.naverUrl
     };
   }
@@ -191,6 +212,7 @@
       early: true, reason: s.early_entry_reason || '',
       trendText: '주봉 ' + (wUp ? '↑' : '–') + ' · 월봉 ' + (mUp ? '↑' : '–'),
       extra: [],
+      news: s.news || null, extraBadges: [],
       naverUrl: s.naverUrl
     };
   }
@@ -212,6 +234,7 @@
       cloud: cloudObj(r.cloud), gap: null, ret5: null, from52: null,
       count2000: r.turnover200bCount, maxEok: null,
       early: false, reason: '', extra: extra,
+      news: r.news || null, extraBadges: [],
       naverUrl: r.naverUrl
     };
   }
@@ -229,6 +252,7 @@
 
   function tabCount(payload, id) {
     if (!payload) return null;
+    if (id === 'byDate') return dateList().length;
     if (id === 'early') {
       return (payload.stocks || []).filter(function (s) { return !!s.early_entry; }).length;
     }
@@ -315,6 +339,7 @@
   function buildCard(m) {
     var card = el('article', 'card' + (m.early ? ' is-early' : ''));
     card.dataset.code = m.code;
+    card.dataset.name = m.name || '';
 
     var l1 = el('div', 'l1');
     var who = el('div', 'who');
@@ -330,6 +355,7 @@
     card.appendChild(l1);
 
     var l2 = el('div', 'l2');
+    (m.extraBadges || []).forEach(function (b) { l2.appendChild(el('span', 'hot-badge', b)); });
     if (m.early) l2.appendChild(el('span', 'tag', '🎯 초입'));
     if (m.tvEok !== null && m.tvEok !== undefined) l2.appendChild(el('span', null, '거래대금 ' + fmtEokSmart(m.tvEok)));
     var fl = el('span', 'fl');
@@ -349,6 +375,22 @@
       dl.appendChild(el('dd', r[2] || null, r[1]));
     });
     det.appendChild(dl);
+    // 📰 최신 뉴스 한 줄 (제목 + 언론사·시각 + 새 탭 링크)
+    var nw = m.news;
+    if (nw && nw.title && nw.url) {
+      var newsLine = el('div', 'news-line');
+      newsLine.appendChild(el('span', 'news-tag', '📰 최신 뉴스'));
+      var na = el('a', 'news-link', nw.title);
+      na.href = nw.url;
+      na.target = '_blank';
+      na.rel = 'noopener noreferrer';
+      newsLine.appendChild(na);
+      var nmeta = [nw.source, fmtNewsTime(nw.date)].filter(Boolean).join(' · ');
+      if (nmeta) newsLine.appendChild(el('span', 'news-meta', nmeta));
+      det.appendChild(newsLine);
+    } else {
+      det.appendChild(el('div', 'news-line none', '📰 최신 뉴스 · 최근 뉴스 미집계'));
+    }
     var a = el('a', 'naver-link', '네이버 증권에서 보기 ›');
     a.href = m.naverUrl || ('https://m.stock.naver.com/domestic/stock/' + m.code + '/total');
     a.target = '_blank';
@@ -390,6 +432,13 @@
     list.innerHTML = '';
     var def = TABS.filter(function (t) { return t.id === state.tab; })[0] || TABS[0];
     $('tabHint').textContent = def.hint;
+    if (state.tab === 'byDate') {
+      renderByDate();
+      return;
+    }
+    var fbox = $('byDateFilters');
+    fbox.hidden = true;
+    fbox.innerHTML = '';
 
     var res = tabGroups(payload, state.tab);
     if (res.missing) {
@@ -431,6 +480,218 @@
     if (tabId === 'limit') return '상한가 종목이 없어요.';
     if (tabId === 'early') return '오늘은 초입 수급 종목이 없어요.';
     return '조건에 맞는 종목이 없어요.';
+  }
+
+  // ---------- 📅 날짜별 기록 ----------
+  function hasOwn(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+
+  function dateList() {
+    // index.json에 등록된 날짜들 + 현재 보고 있는 날짜 (최신순)
+    var seen = {};
+    var out = [];
+    var idx = state.index;
+    if (idx && Array.isArray(idx.dates)) {
+      idx.dates.forEach(function (d) {
+        if (d && d.date && !seen[d.date]) { seen[d.date] = true; out.push(d.date); }
+      });
+    }
+    var base = state.payload && state.payload.baseDate;
+    if (base && !seen[base]) { out.unshift(base); seen[base] = true; }
+    out.sort(function (a, b) { return a < b ? 1 : (a > b ? -1 : 0); });
+    return out;
+  }
+
+  function isV4Payload(p) {
+    return !!(p && (Array.isArray(p.intraday_5_7) || Array.isArray(p.close_5_10) ||
+      Array.isArray(p.limit_up) || p.surgeMeta));
+  }
+
+  function earlyAvailable(p) {
+    if (!p) return false;
+    if (p.summary && hasOwn(p.summary, 'earlyCount')) return true;
+    return (p.stocks || []).some(function (s) { return hasOwn(s, 'early_entry'); });
+  }
+
+  function dateFilterResult(payload, fid) {
+    // return { available: bool, groups: [{ label, items: [model] }] }
+    if (!payload) return { available: false, groups: [] };
+    if (fid === 'intraday' || fid === 'close' || fid === 'limit') {
+      var arr = payload[SURGE_KEYS[fid]];
+      if (!Array.isArray(arr)) return { available: false, groups: [] };
+      return { available: true, groups: [{ label: DATE_FILTER_LABEL[fid], items: arr.map(surgeModel) }] };
+    }
+    if (fid === 'early') {
+      if (!earlyAvailable(payload)) return { available: false, groups: [] };
+      var items = (payload.stocks || []).filter(function (s) { return !!s.early_entry; }).map(stockModel);
+      return { available: true, groups: [{ label: DATE_FILTER_LABEL[fid], items: items }] };
+    }
+    if (fid === 'day_ab' || fid === '5m_ab') {
+      var t = condTable(payload, fid);
+      if (!t) return { available: false, groups: [] };
+      var rows = Array.isArray(t.rows) ? t.rows : [];
+      return {
+        available: true,
+        groups: [{ label: DATE_FILTER_LABEL[fid], items: rows.map(function (r) { return condModel(r, fid); }) }]
+      };
+    }
+    return { available: false, groups: [] };
+  }
+
+  function ensureHistory() {
+    if (state.historyLoaded) return Promise.resolve();
+    if (state.historyPromise) return state.historyPromise;
+    var dates = dateList();
+    state.historyPromise = Promise.all(dates.map(function (d) {
+      if (state.history[d]) return Promise.resolve();
+      return fetchJSON('data/history/' + encodeURIComponent(d) + '.json')
+        .then(function (p) { state.history[d] = p; })
+        .catch(function (err) {
+          console.warn('history ' + d + ' load failed', err);
+          state.history[d] = null;
+        });
+    })).then(function () {
+      state.historyLoaded = true;
+      state.historyPromise = null;
+    });
+    return state.historyPromise;
+  }
+
+  function renderDateFilters() {
+    var box = $('byDateFilters');
+    box.innerHTML = '';
+    box.hidden = false;
+    DATE_FILTERS.forEach(function (f) {
+      var b = el('button', 'filter-btn', f.label);
+      b.type = 'button';
+      b.dataset.filter = f.id;
+      b.setAttribute('aria-pressed', state.byDateFilter === f.id ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (state.byDateFilter === f.id) return;
+        state.byDateFilter = f.id;
+        renderTab();
+      });
+      box.appendChild(b);
+    });
+    var sel = DATE_FILTERS.filter(function (f) { return f.id === state.byDateFilter; })[0] || DATE_FILTERS[0];
+    $('tabHint').textContent = sel.hint + ' 2일 이상 반복 포착된 종목은 🔥 배지로 눈에 띄게 보여 드려요.';
+  }
+
+  function renderByDate() {
+    var list = $('list');
+    var empty = $('empty');
+    list.innerHTML = '';
+    renderDateFilters();
+
+    if (!state.historyLoaded) {
+      empty.hidden = false;
+      $('emptyText').textContent = '날짜별 기록을 불러오는 중…';
+      $('emptySub').textContent = '잠시만 기다려 주세요.';
+      ensureHistory().then(function () {
+        if (state.tab === 'byDate') renderTab();
+      });
+      return;
+    }
+
+    var datesDesc = dateList();                  // 최신 → 과거
+    var datesAsc = datesDesc.slice().reverse();  // 과거 → 최신 (연속 일수 계산용)
+    var fidSel = state.byDateFilter;
+    var fids = fidSel === 'all' ? DATE_FILTER_IDS : [fidSel];
+
+    // 항목별·종목별 등장 날짜 모으기 (반복 포착 배지용)
+    var occ = {};
+    fids.forEach(function (fid) { occ[fid] = {}; });
+    datesDesc.forEach(function (d) {
+      var p = state.history[d];
+      if (!p) return;
+      fids.forEach(function (fid) {
+        dateFilterResult(p, fid).groups.forEach(function (g) {
+          g.items.forEach(function (m) {
+            var byCode = occ[fid];
+            var arr = byCode[m.code] || (byCode[m.code] = []);
+            if (arr.indexOf(d) === -1) arr.push(d);
+          });
+        });
+      });
+    });
+    fids.forEach(function (fid) {
+      Object.keys(occ[fid]).forEach(function (code) { occ[fid][code].sort(); });
+    });
+
+    function repeatBadges(fid, code, date) {
+      var arr = occ[fid][code] || [];
+      if (arr.length < 2) return [];
+      var badges = ['🔥 ' + arr.length + '일 포착'];
+      var set = {};
+      arr.forEach(function (x) { set[x] = true; });
+      var streak = 0;
+      for (var i = datesAsc.indexOf(date); i >= 0 && set[datesAsc[i]]; i--) streak++;
+      if (streak >= 2) badges.push(streak + '일 연속');
+      return badges;
+    }
+
+    var frag = document.createDocumentFragment();
+    var anyCard = 0;
+
+    datesDesc.forEach(function (d, di) {
+      var p = state.history[d];
+      var sec = el('section', 'date-sec');
+      sec.dataset.date = d;
+      var head = el('div', 'date-head');
+      head.appendChild(el('h2', 'date-title', fmtDateDot(d, true)));
+      if (di === 0) head.appendChild(el('span', 'date-chip latest', '최신'));
+      if (p && !isV4Payload(p)) head.appendChild(el('span', 'date-chip old', 'v4 이전 자료'));
+      if (p && p.generatedAt) head.appendChild(el('span', 'date-gen', '갱신 ' + fmtDateTime(p.generatedAt)));
+      sec.appendChild(head);
+
+      if (!p) {
+        sec.appendChild(el('p', 'hint', '이 날짜 자료를 불러오지 못했어요.'));
+        frag.appendChild(sec);
+        return;
+      }
+      var old = !isV4Payload(p);
+      var dateCards = 0;
+      fids.forEach(function (fid) {
+        var res = dateFilterResult(p, fid);
+        if (!res.available) {
+          if (fidSel !== 'all') {
+            sec.appendChild(el('p', 'hint', old
+              ? 'v4 이전 자료라 이 항목은 없어요. (장중·5~10%·상한가 기록은 2026.12.30부터 쌓여요.)'
+              : '이 날짜에는 이 항목 자료가 없어요.'));
+          }
+          return;
+        }
+        var items = res.groups.reduce(function (acc, g) { return acc.concat(g.items); }, []);
+        if (!items.length) {
+          if (fidSel !== 'all') sec.appendChild(el('p', 'hint', '이 날짜에는 이 항목에 해당하는 종목이 없어요.'));
+          return;
+        }
+        var gt = el('h3', 'group-title date-group');
+        gt.appendChild(document.createTextNode(res.groups[0].label));
+        gt.appendChild(el('small', null, items.length + '종목'));
+        sec.appendChild(gt);
+        items.forEach(function (m) {
+          m.extraBadges = repeatBadges(fid, m.code, d);
+          sec.appendChild(buildCard(m));
+          dateCards++;
+        });
+      });
+      if (!dateCards && fidSel === 'all') {
+        sec.appendChild(el('p', 'hint', old
+          ? '이 날짜에는 초입 수급·조건표 기록이 없어요. (v4 이전 자료)'
+          : '이 날짜에는 기록된 종목이 없어요.'));
+      }
+      anyCard += dateCards;
+      frag.appendChild(sec);
+    });
+
+    if (!anyCard) {
+      empty.hidden = false;
+      $('emptyText').textContent = '아직 날짜별 기록이 없어요.';
+      $('emptySub').textContent = '다른 항목 버튼을 눌러 보세요.';
+      return;
+    }
+    empty.hidden = true;
+    list.appendChild(frag);
   }
 
   // ---------- 상단 상태 ----------
@@ -530,6 +791,7 @@
   // ---------- 전체 그리기 ----------
   function pickDefaultTab(payload) {
     for (var i = 0; i < TABS.length; i++) {
+      if (TABS[i].id === 'byDate') continue;
       var c = tabCount(payload, TABS[i].id);
       if (c && c > 0) return TABS[i].id;
     }
@@ -559,6 +821,7 @@
       .then(function (payload) {
         if (seq !== state.requestSeq) return;
         state.payload = payload;
+        state.history[date] = payload;
         if (tabCount(payload, state.tab) === null) state.tab = pickDefaultTab(payload);
         renderAll();
       })
@@ -582,6 +845,7 @@
         var payload = results[1];
         state.index = idx;
         state.payload = payload;
+        state.history[payload.baseDate] = payload;
         var dates = (idx && Array.isArray(idx.dates)) ? idx.dates.slice() : [];
         if (!dates.some(function (d) { return d.date === payload.baseDate; })) {
           dates.unshift({ date: payload.baseDate });

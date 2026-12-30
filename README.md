@@ -8,10 +8,11 @@
 - 🔥 **최우선 종목**: 외국인·기관 5거래일 연속 동반 순매수 + 구름대 위
 - 📊 **조건별 표 3종**(v3): 날짜별로 쌓이는 표 탭 — ① 5분봉 ‘매수’ 수식(100% 일치) · ② 일봉 A(피봇 R2)+B(기준선 26) 동시 돌파 · ③ 5분봉 A+B 동시 돌파 (각 종목의 구름대·52주 2,000억↑·외인/기관 5일 수급 포함)
 - ⚡ **v4 초간단 화면**(2026-12-30): 큰 글씨 탭 5개 — `⚡ 장중 5~6.99%`(거래대금 500억↑) · `📈 5~10%`(거래대금 상위 20) · `🔥 상한가`(+29%↑) · `🎯 초입 수급` · `②③ A+B 돌파`. 카드는 종목명(코드)·현재가·등락률 / 거래대금·외인·기관 수급 두 줄, 상세(구름대·2천억 횟수 등)는 ‘자세히 보기’에 접어 둠. `latest.json`에 `intraday_5_7` · `close_5_10` · `limit_up` · `surgeMeta` 추가(기존 `stocks` · `conditionTables` 스키마는 그대로 유지).
+- 📅 **v4.1 추가**(2026-12-30): 6번째 탭 **`📅 날짜별`** — 항목 필터(`전체` · `⚡ 장중 5~6.99%` · `📈 5~10%` · `🔥 상한가` · `🎯 초입 수급` · `② 일봉 A+B` · `③ 5분봉 A+B`)로 날짜별 기록을 최신 날짜 위부터 쌓아 보여 주고, 2일 이상 반복 포착된 종목에는 **`🔥 N일 포착` · `N일 연속`** 배지를 붙임 (v4 이전 날짜는 “v4 이전 자료”로 표시). **`자세히 보기`** 안에는 **`📰 최신 뉴스`** 한 줄(제목·언론사·시각·새 탭 링크, 없으면 “최근 뉴스 미집계”) — `extract.py`가 네이버 모바일 증권 종목 뉴스 API에서 주요 종목(급등·상한가·초입·조건표 ②③)마다 뉴스 1건을 찾아 `news: { title, url, date, source }`로 저장.
 
 - **앱 화면(PWA)**: 아이폰 홈 화면에 추가해 앱처럼 여는 모바일 웹앱 (`docs/`)
 - **자동 추출기(Python)**: 네이버 금융 공개 데이터를 표준 라이브러리만으로 읽어 계산 (`scripts/extract.py`)
-- **자동 시간표(GitHub Actions)**: 평일 한국시간 16:30 / 19:30에 자동 실행 → 결과 저장 → 앱·텔레그램 갱신
+- **자동 시간표(GitHub Actions)**: 평일 한국시간 15:45 / 19:30에 자동 실행 → 결과 저장 → 앱·텔레그램 갱신 (`.github/workflows/extract.yml`)
 - **쉬운 설치 안내서**: [SETUP_GUIDE_GITHUB.md](SETUP_GUIDE_GITHUB.md) (비개발자용, 순서대로 따라 하기)
 
 > 참고 자료이며 투자 추천이 아닙니다. 네이버 금융 공개 페이지/API 구조는 예고 없이 바뀔 수 있어,
@@ -88,7 +89,7 @@ stock-extractor/
 ├── SETUP_GUIDE_GITHUB.md           비개발자용 설치 안내서
 ├── requirements.txt                추가 패키지 없음 (표준 라이브러리만)
 ├── .github/workflows/
-│   └── daily_extract.yml           GitHub Actions 시간표 (평일 16:30·19:30 KST)
+│   └── extract.yml                 GitHub Actions 시간표 (평일 15:45·19:30 KST)
 ├── scripts/
 │   └── extract.py                  수집·계산·저장·텔레그램 (한 파일)
 └── docs/                           GitHub Pages 로 배포되는 앱 (빌드 없음)
@@ -156,10 +157,10 @@ python3 scripts/extract.py --data-dir docs/data
 
 ## 4. GitHub Actions 자동 실행
 
-`.github/workflows/daily_extract.yml`
+`.github/workflows/extract.yml`
 
-- **시간표**: UTC `30 7 * * 1-5` (KST 16:30) / UTC `30 10 * * 1-5` (KST 19:30), 월~금
-- **수동 실행**: Actions 탭 → `일일 종목 추출` → `Run workflow`
+- **시간표**: UTC `45 6 * * 1-5` (KST 15:45, 장 마감 직후) / UTC `30 10 * * 1-5` (KST 19:30, 저녁 확정), 월~금
+- **수동 실행**: Actions 탭 → `종목 추출 자동 갱신` → `Run workflow`
 - **권한**: `permissions: contents: write` — 결과 `docs/data` 변경분을 자동 커밋·푸시
 - **금고(Secrets)**: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `PAGES_URL`(선택)
 - **Pages**: Settings → Pages → Deploy from a branch → `main` / `/docs`

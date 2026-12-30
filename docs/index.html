@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>주식 종목 추출기</title>
-  <meta name="description" content="장중 +5~6.99%(거래대금 500억↑) · +5~10% · 상한가 · 초입 수급 · 일봉·5분봉 A+B 동시 돌파 종목을 큰 글씨 카드로 한눈에 보여 줍니다.">
+  <meta name="description" content="장중 +5~6.99%(거래대금 500억↑) · +5~10% · 상한가 · 초입 수급 · 일봉·5분봉 A+B 동시 돌파 종목을 큰 글씨 카드로 한눈에 보여 줍니다. 날짜별 기록과 종목별 최신 뉴스도 함께 볼 수 있어요.">
   <meta name="theme-color" content="#071428" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f2f5fb" media="(prefers-color-scheme: light)">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -54,6 +54,8 @@
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="조건 선택"></nav>
     <p class="hint" id="tabHint"></p>
+
+    <div class="filters" id="byDateFilters" role="group" aria-label="날짜별 항목 필터" hidden></div>
 
     <section id="list" class="list" aria-live="polite"></section>
 

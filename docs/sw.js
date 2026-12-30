@@ -1,7 +1,7 @@
 /* 수급 종목 추출기 서비스워커
    - 모든 파일: '네트워크 우선' → 새 데이터·새 화면이 들어오면 바로 반영
    - 인터넷이 끊기면 캐시에 저장해 둔 마지막 화면·데이터로 열림 (오프라인 대비) */
-var CACHE_NAME = 'stock-extractor-v4';
+var CACHE_NAME = 'stock-extractor-v4.1';
 var SHELL = [
   './',
   './index.html',
