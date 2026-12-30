@@ -31,10 +31,10 @@
   // 📅 날짜별 탭 상단 필터 버튼
   var DATE_FILTERS = [
     { id: 'all', label: '전체', hint: '날짜별로 모든 항목을 쌓아 보여 줍니다. 위 버튼으로 항목을 고를 수 있어요.' },
-    { id: 'intraday', label: '⚡ 장중 5~6.99%', hint: '⚡ 장중 5~6.99% 기록을 날짜별로 쌓아 보여 줍니다.' },
-    { id: 'close', label: '📈 5~10%', hint: '📈 5~10% 기록을 날짜별로 쌓아 보여 줍니다.' },
-    { id: 'limit', label: '🔥 상한가', hint: '🔥 상한가 기록을 날짜별로 쌓아 보여 줍니다.' },
-    { id: 'early', label: '🎯 초입 수급', hint: '🎯 초입 수급 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: 'intraday', label: '⚡ 장중 5~6.99%', hint: '장중 5~6.99% 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: 'close', label: '📈 5~10%', hint: '5~10% 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: 'limit', label: '🔥 상한가', hint: '상한가 기록을 날짜별로 쌓아 보여 줍니다.' },
+    { id: 'early', label: '🎯 초입 수급', hint: '초입 수급 기록을 날짜별로 쌓아 보여 줍니다.' },
     { id: 'day_ab', label: '② 일봉 A+B', hint: '② 일봉 A+B 돌파 기록을 날짜별로 쌓아 보여 줍니다.' },
     { id: '5m_ab', label: '③ 5분봉 A+B', hint: '③ 5분봉 A+B 돌파 기록을 날짜별로 쌓아 보여 줍니다.' }
   ];
@@ -573,7 +573,7 @@
       box.appendChild(b);
     });
     var sel = DATE_FILTERS.filter(function (f) { return f.id === state.byDateFilter; })[0] || DATE_FILTERS[0];
-    $('tabHint').textContent = sel.hint + ' 2일 이상 반복 포착된 종목은 🔥 배지로 눈에 띄게 보여 드려요.';
+    $('tabHint').textContent = sel.hint + ' 2일 이상 반복 포착된 종목에는 "N일 포착" 배지가 붙어요.';
   }
 
   function renderByDate() {
