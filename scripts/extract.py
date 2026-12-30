@@ -93,6 +93,16 @@ COND_5M_BUY_RET_MAX_PCT = 10.0
 COND_MIDPERIOD = 26                   # 기준선 B: (HIGHEST(H,26) + LOWEST(L,26)) / 2
 COND_POOL_ACTIVE_SIZE = 100           # 조건 스캔 보강용: 모바일 급등(up)·체결강도(quantTop) 상위 종목 수
 
+# v4 급등 섹션 — 2026-12-30 추가 (ETF·ETN·스팩·우선주 제외)
+SURGE_LIST_PAGES = 2                  # 시장별 '상승률 상위' 목록 페이지 수 (페이지당 100종목)
+SURGE_INTRADAY_MIN_PCT = 5.0          # ⚡ 장중 초입 하한
+SURGE_INTRADAY_MAX_PCT = 6.99         # ⚡ 장중 초입 상한
+SURGE_INTRADAY_MIN_VALUE = 50_000_000_000  # ⚡ 거래대금 500억원 이상
+SURGE_CLOSE_MIN_PCT = 5.0             # 📈 장마감 급등 하한
+SURGE_CLOSE_MAX_PCT = 10.0            # 📈 장마감 급등 상한
+SURGE_CLOSE_TOP_N = 20                # 📈 거래대금 큰 순 상위 20개
+SURGE_LIMIT_UP_MIN_PCT = 29.0         # 🔥 상한가
+
 # ETF·ETN·스팩 등 종목이 아닌 상품(또는 우선주)은 조건 스캔에서 뺀다.
 EXCLUDED_NAME_RE = re.compile(
     r"(KODEX|TIGER|ARIRANG|KBSTAR|HANARO|TIMEFOLIO|히어로즈|레버리지|인버스|ETF|ETN|스팩|SPAC)",
@@ -370,6 +380,137 @@ def build_pool() -> list[dict]:
                     continue
                 pool.setdefault(r["code"], r)
     return list(pool.values())
+
+
+# ---------------------------------------------------------------------------
+# 2-2) v4 급등 섹션 (⚡ 장중 +5~6.99% · 📈 +5~10% · 🔥 상한가)
+# ---------------------------------------------------------------------------
+def fetch_surge_universe(pages: int = SURGE_LIST_PAGES, page_size: int = 100) -> tuple[list[dict], str]:
+    """네이버 모바일 증권 API '상승률 상위(up)' 목록에서 급등 후보를 모은다.
+    반환: (종목 리스트, 시장 상태 OPEN/CLOSED/"")"""
+    rows_by_code: dict[str, dict] = {}
+    status = ""
+    for market in ("KOSPI", "KOSDAQ"):
+        for page in range(1, pages + 1):
+            url = f"https://m.stock.naver.com/api/stocks/up/{market}?page={page}&pageSize={page_size}"
+            try:
+                d = http_get(url, referer="https://m.stock.naver.com/", as_json=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[warn] 급등 목록 {market} {page}페이지 실패: {e}")
+                continue
+            if not status and d.get("marketStatus"):
+                status = str(d.get("marketStatus"))
+            for it in d.get("stocks") or []:
+                code = it.get("itemCode")
+                name = (it.get("stockName") or "").strip()
+                if not code or not name:
+                    continue
+                if is_preferred(name) or is_excluded_security(name, code, it.get("stockEndType")):
+                    continue
+                tv = to_num(it.get("accumulatedTradingValueRaw"))
+                if tv <= 0:
+                    tv = to_num(it.get("accumulatedTradingValue")) * 1_000_000
+                close = to_num(it.get("closePriceRaw")) or to_num(it.get("closePrice"))
+                chg = to_num(it.get("compareToPreviousClosePriceRaw")) or to_num(it.get("compareToPreviousClosePrice"))
+                if it.get("marketStatus") == "OPEN":
+                    status = "OPEN"
+                rows_by_code.setdefault(code, {
+                    "code": code,
+                    "name": name,
+                    "market": it.get("stockExchangeType", {}).get("nameKor") or market,
+                    "close": close,
+                    "change": chg,
+                    "changeRate": round(to_num(it.get("fluctuationsRatio")), 2),
+                    "tradingValue": tv,
+                    "marketStatus": it.get("marketStatus") or "",
+                    "tradedAt": it.get("localTradedAt") or "",
+                })
+    return list(rows_by_code.values()), status
+
+
+def select_surge_sections(rows: list[dict]) -> dict[str, list[dict]]:
+    """급등 목록에서 v4 세 섹션을 고른다."""
+    intraday = [
+        r for r in rows
+        if SURGE_INTRADAY_MIN_PCT <= r["changeRate"] <= SURGE_INTRADAY_MAX_PCT
+        and r["tradingValue"] >= SURGE_INTRADAY_MIN_VALUE
+    ]
+    close = [r for r in rows if SURGE_CLOSE_MIN_PCT <= r["changeRate"] <= SURGE_CLOSE_MAX_PCT]
+    limit = [r for r in rows if r["changeRate"] >= SURGE_LIMIT_UP_MIN_PCT]
+    intraday.sort(key=lambda r: (-r["tradingValue"], -r["changeRate"]))
+    close.sort(key=lambda r: -r["tradingValue"])
+    close = close[:SURGE_CLOSE_TOP_N]
+    limit.sort(key=lambda r: -r["tradingValue"])
+    return {"intraday_5_7": intraday, "close_5_10": close, "limit_up": limit}
+
+
+def flow_brief_from_rows(rows: list[dict]) -> dict:
+    """최근 5거래일 수급 행에서 급등 섹션 카드용 요약(당일·5일 금액 억원)을 만든다."""
+    if not rows:
+        return {}
+    last5 = rows[:FLOW_WINDOW]
+    f1, o1 = last5[0]["foreignQty"], last5[0]["organQty"]
+    cp1 = last5[0]["close"]
+    return {
+        "flowDate": rows[0]["date"],
+        "fDays": sum(1 for r in last5 if r["foreignQty"] > 0),
+        "oDays": sum(1 for r in last5 if r["organQty"] > 0),
+        "foreign1AmtEok": int(round(f1 * cp1 / 1e8)),
+        "organ1AmtEok": int(round(o1 * cp1 / 1e8)),
+        "foreign5AmtEok": int(round(sum(r["foreignQty"] * r["close"] for r in last5) / 1e8)),
+        "organ5AmtEok": int(round(sum(r["organQty"] * r["close"] for r in last5) / 1e8)),
+    }
+
+
+def surge_chart_stats(day: list[tuple]) -> dict:
+    """일봉만으로 구름대·2,000억 횟수·5일 수익률·52주 고점 대비를 계산한다(주봉·월봉은 생략)."""
+    if not day or len(day) < 2:
+        return {}
+    window = day[-TURNOVER_WINDOW:]
+    amounts = [b[4] * b[5] for b in window]
+    close = day[-1][4]
+    cloud = ichimoku_cloud(day)
+    gap = round((close / cloud["top"] - 1.0) * 100.0, 2) if cloud and cloud.get("top") else None
+    high52 = max(b[2] for b in window) if window else None
+    from52 = round((close / high52 - 1.0) * 100.0, 2) if high52 else None
+    ret5 = round((close / day[-6][4] - 1.0) * 100.0, 2) if len(day) >= 6 and day[-6][4] > 0 else None
+    return {
+        "cloud": cloud,
+        "cloudGapPct": gap,
+        "ret5dPct": ret5,
+        "from52wHighPct": from52,
+        "turnover2000Count": sum(1 for a in amounts if a >= TURNOVER_THRESHOLD),
+        "turnoverMaxEok": round(max(amounts) / 1e8, 1) if amounts else 0,
+    }
+
+
+def build_surge_item(base: dict, flow: dict, chart: dict) -> dict:
+    return {
+        "code": base["code"],
+        "name": base["name"],
+        "market": base["market"],
+        "close": int(round(base.get("close") or 0)),
+        "change": int(round(base.get("change") or 0)),
+        "changeRate": round(float(base.get("changeRate") or 0), 2),
+        "tradingValue": int(round(base.get("tradingValue") or 0)),
+        "tradingValueEok": round((base.get("tradingValue") or 0) / 1e8, 1),
+        "tradedAt": base.get("tradedAt") or "",
+        "flowDate": flow.get("flowDate"),
+        "fDays": flow.get("fDays"),
+        "oDays": flow.get("oDays"),
+        "foreign1AmtEok": flow.get("foreign1AmtEok"),
+        "organ1AmtEok": flow.get("organ1AmtEok"),
+        "foreign5AmtEok": flow.get("foreign5AmtEok"),
+        "organ5AmtEok": flow.get("organ5AmtEok"),
+        "cloud": chart.get("cloud"),
+        "cloudGapPct": chart.get("cloudGapPct"),
+        "ret5dPct": chart.get("ret5dPct"),
+        "from52wHighPct": chart.get("from52wHighPct"),
+        "turnover2000Count": chart.get("turnover2000Count"),
+        "turnoverMaxEok": chart.get("turnoverMaxEok"),
+        "earlyEntry": False,
+        "naverUrl": f"https://m.stock.naver.com/domestic/stock/{base['code']}/total",
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -909,6 +1050,7 @@ def build_cond_row(stock: dict, day_bars: list[tuple], flow_sum: dict, extra: di
         "changePct": round(change_pct, 2),
         "cloud": cloud_status_kr(day_bars),
         "turnover200bCount": count200,
+        "todayTurnoverEok": round(last[4] * last[5] / 1e8, 1),
         "foreignPosDays": flow_sum.get("foreignPosDays", 0),
         "foreignSum5d": flow_sum.get("foreignSum5d", 0),
         "organPosDays": flow_sum.get("organPosDays", 0),
@@ -1324,6 +1466,87 @@ def main() -> int:
         f"{t['badge']} {t['count']}종목(★{t['big200Count']})" for t in cond_tables
     ) + f"  [5분봉 조회 실패 {minute5_fail}, 일봉 없음 {cond_skip}]")
 
+    # 5-2) v4 급등 섹션: ⚡ 장중 +5~6.99%(거래대금 500억↑) · 📈 +5~10%(상위 20) · 🔥 상한가
+    print("[5b/6] v4 급등 섹션 (장중 +5~6.99% · +5~10% · 상한가)")
+    intraday_5_7: list[dict] = []
+    close_5_10: list[dict] = []
+    limit_up: list[dict] = []
+    surge_meta: dict = {
+        "asOf": now.isoformat(timespec="seconds"),
+        "marketStatus": "",
+        "universe": 0,
+        "pagesPerMarket": SURGE_LIST_PAGES,
+        "criteria": {
+            "intraday_5_7": "+5.0% ≤ 등락률 ≤ +6.99% & 거래대금 500억원 이상 (ETF·ETN·스팩·우선주 제외)",
+            "close_5_10": "+5.0% ≤ 등락률 ≤ +10.0% · 거래대금 큰 순 상위 20종목",
+            "limit_up": "등락률 ≥ +29.0% (상한가)",
+        },
+        "counts": {"intraday_5_7": 0, "close_5_10": 0, "limit_up": 0},
+        "failed": False,
+    }
+    try:
+        up_rows, surge_status = fetch_surge_universe()
+        picked = select_surge_sections(up_rows)
+        need_codes: list[str] = []
+        for lst in picked.values():
+            for r in lst:
+                if r["code"] not in need_codes:
+                    need_codes.append(r["code"])
+        # 수급: 이미 3)에서 받은 종목은 재사용, 나머지는 추가 조회
+        flow_by_code: dict[str, dict] = {s["code"]: s["flow"] for s in flow_passed}
+        need_flow = [c for c in need_codes if c not in flow_by_code]
+
+        def surge_flow_job(code: str):
+            try:
+                return code, flow_brief_from_rows(fetch_trend(code))
+            except Exception:  # noqa: BLE001
+                return code, {}
+
+        if need_flow:
+            with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
+                for code, fb in ex.map(surge_flow_job, need_flow):
+                    if fb:
+                        flow_by_code[code] = fb
+        # 구름대·2,000억 횟수: 이미 4)에서 받은 일봉은 재사용, 없으면 추가 조회
+        need_chart = [c for c in need_codes if len(day_bars_cache.get(c) or []) < 2]
+
+        def surge_day_job(code: str):
+            try:
+                return code, fetch_chart(code, "day", 300)
+            except Exception:  # noqa: BLE001
+                return code, []
+
+        if need_chart:
+            with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
+                for code, bars in ex.map(surge_day_job, need_chart):
+                    day_bars_cache[code] = bars or []
+        chart_by_code = {c: surge_chart_stats(day_bars_cache.get(c) or []) for c in need_codes}
+
+        def make_items(lst: list[dict]) -> list[dict]:
+            return [
+                build_surge_item(r, flow_by_code.get(r["code"], {}), chart_by_code.get(r["code"], {}))
+                for r in lst
+            ]
+
+        intraday_5_7 = make_items(picked["intraday_5_7"])
+        close_5_10 = make_items(picked["close_5_10"])
+        limit_up = make_items(picked["limit_up"])
+        surge_meta.update({
+            "marketStatus": surge_status or "",
+            "universe": len(up_rows),
+            "counts": {
+                "intraday_5_7": len(intraday_5_7),
+                "close_5_10": len(close_5_10),
+                "limit_up": len(limit_up),
+            },
+        })
+        print(f"      ⚡ 장중 +5~6.99%(500억↑) {len(intraday_5_7)} · 📈 +5~10% {len(close_5_10)} · 🔥 상한가 {len(limit_up)}"
+              f"  (상승률 상위 {len(up_rows)}종목 스캔 · 상태 {surge_status or '?'} · 추가 수급 {len(need_flow)} · 추가 일봉 {len(need_chart)})")
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] v4 급등 섹션 생성 실패: {e}")
+        surge_meta["failed"] = True
+        surge_meta["error"] = str(e)
+
     # 6) 결과 조립
     stocks: list[dict] = []
     base_date_votes: dict[str, int] = {}
@@ -1406,6 +1629,12 @@ def main() -> int:
     for x in stocks:
         x.pop("_priority", None)
 
+    # 급등 섹션 종목에 초입 수급(EARLY_ENTRY) 여부를 표시해 둔다
+    early_codes = {s["code"] for s in stocks if s.get("early_entry")}
+    for lst in (intraday_5_7, close_5_10, limit_up):
+        for it in lst:
+            it["earlyEntry"] = it["code"] in early_codes
+
     base_date = ""
     if base_date_votes:
         base_date = max(base_date_votes.items(), key=lambda kv: kv[1])[0]
@@ -1430,6 +1659,10 @@ def main() -> int:
         notes.append("시황 뉴스를 불러오지 못했습니다.")
     if len(market) < 2:
         notes.append("시장 지수 일부를 불러오지 못했습니다.")
+    if surge_meta.get("failed"):
+        notes.append("v4 급등 섹션(장중 +5~6.99% · +5~10% · 상한가) 데이터를 불러오지 못했습니다.")
+    if surge_meta.get("marketStatus") == "OPEN":
+        notes.append("장중에 추출한 결과입니다. 등락률·거래대금은 추출 시점의 값이며 장 마감 후와 다를 수 있습니다.")
     notes.append("네이버 금융 공개 데이터를 정리한 참고 자료이며 투자 추천이 아닙니다.")
 
     top_count = sum(1 for s in stocks if s["isTop"])
@@ -1477,6 +1710,12 @@ def main() -> int:
                 "retMinPct": COND_5M_BUY_RET_MIN_PCT,
                 "retMaxPct": COND_5M_BUY_RET_MAX_PCT,
             },
+            "surge": {
+                "intraday_5_7": "+5.0% ≤ 등락률 ≤ +6.99% & 거래대금 500억원 이상",
+                "close_5_10": "+5.0% ≤ 등락률 ≤ +10.0% · 거래대금 상위 20종목",
+                "limit_up": "등락률 ≥ +29.0% (상한가)",
+                "excluded": "ETF·ETN·스팩·우선주 제외",
+            },
         },
         "market": market,
         "news": news,
@@ -1491,6 +1730,7 @@ def main() -> int:
             "counts": counts,
             "condCounts": cond_counts,
             "condBig200": cond_big_counts,
+            "surgeCounts": surge_meta.get("counts", {}),
         },
         "notes": notes,
         "conditionTables": {
@@ -1503,6 +1743,10 @@ def main() -> int:
             "tables": cond_tables,
         },
         "stocks": stocks,
+        "intraday_5_7": intraday_5_7,
+        "close_5_10": close_5_10,
+        "limit_up": limit_up,
+        "surgeMeta": surge_meta,
     }
 
     latest_path = data_dir / "latest.json"
@@ -1528,6 +1772,7 @@ def main() -> int:
         "earlyCount": early_count,
         "topCount": top_count,
         "condCounts": cond_counts,
+        "surgeCounts": surge_meta.get("counts", {}),
         "generatedAt": payload["generatedAt"],
     }
     # 오래된 파일 정리 + 목록 최신순
@@ -1549,6 +1794,10 @@ def main() -> int:
     elapsed = time.time() - t_start
     print(f"[6/6] 저장 완료 ({elapsed:.1f}초)")
     print(f"      기준일 {base_date} · 스캔 {len(pool)} → 수급 통과 {len(stocks)} → 🎯 초입 {early_count} → 🔥 최우선 {top_count}")
+    print(f"      ⚡ 장중 +5~6.99% {len(intraday_5_7)} · 📈 +5~10% {len(close_5_10)} · 🔥 상한가 {len(limit_up)}")
+    for s in (intraday_5_7 + limit_up)[:12]:
+        print(f"      · {s['name']}({s['code']}) {s['close']:,}원 {s['changeRate']:+.2f}% 거래대금 {s['tradingValueEok']:,}억"
+              f" 외인 {s.get('foreign1AmtEok')}억 · 기관 {s.get('organ1AmtEok')}억")
     for t in cond_tables:
         stars = [r["name"] for r in t["rows"] if r.get("turnover200bCount", 0) > 0]
         print(f"      {t['badge']} {t['title']}: {t['count']}종목"
