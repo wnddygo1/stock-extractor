@@ -1,23 +1,23 @@
 {
- "updatedAt": "2026-12-30T13:03:30+09:00",
+ "updatedAt": "2026-12-31T16:52:01+09:00",
  "dates": [
   {
    "date": "2026-12-30",
-   "flowDate": "2026-12-29",
-   "count": 180,
-   "earlyCount": 20,
+   "flowDate": "2026-12-30",
+   "count": 190,
+   "earlyCount": 17,
    "topCount": 0,
    "condCounts": {
     "5m_buy": 16,
-    "day_ab": 17,
-    "5m_ab": 19
+    "day_ab": 20,
+    "5m_ab": 30
    },
    "surgeCounts": {
     "intraday_5_7": 4,
     "close_5_10": 20,
-    "limit_up": 5
+    "limit_up": 10
    },
-   "generatedAt": "2026-12-30T13:03:30+09:00"
+   "generatedAt": "2026-12-31T16:52:01+09:00"
   },
   {
    "date": "2026-12-28",
