@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T20:09:45+09:00",
+ "generatedAt": "2027-01-01T16:50:57+09:00",
  "baseDate": "2026-12-30",
  "flowDate": "2026-12-30",
  "source": "Naver Finance 공개 데이터 (m.stock.naver.com, stock.naver.com, fchart.stock.naver.com)",
@@ -65,34 +65,34 @@
  },
  "news": [
   {
-   "title": "새해 첫 주 증시, 이것만은 꼭 챙겨야…삼성전자 실적부터 CES까지 [증시 예보]",
+   "title": "집 나간 외국인, 새해엔 돌아올까…연말 ‘팔자’ 주춤, 코스피 반등 기대↑ [투자360]",
    "press": "헤럴드경제",
-   "url": "https://n.news.naver.com/mnews/article/016/0002744084",
-   "datetime": "2026-12-31T19:40:14+09:00"
+   "url": "https://n.news.naver.com/mnews/article/016/0002744190",
+   "datetime": "2027-01-01T11:04:08+09:00"
   },
   {
-   "title": "12월 증시 상승 주도한 로봇 '손동작' 주목…'CES 공개' 기대감↑",
-   "press": "뉴스1",
-   "url": "https://n.news.naver.com/mnews/article/421/0009375267",
-   "datetime": "2026-12-31T16:42:47+09:00"
+   "title": "뉴욕증시, 새해 앞두고 나흘 연속 하락… 유가·금리 급등",
+   "press": "조선비즈",
+   "url": "https://n.news.naver.com/mnews/article/366/0001215224",
+   "datetime": "2027-01-01T08:02:14+09:00"
   },
   {
-   "title": "환율에 갇힌 美 증시 수익률…타임폴리오, 종목 교체로 '돌파'",
-   "press": "파이낸셜뉴스",
-   "url": "https://n.news.naver.com/mnews/article/014/0005627300",
-   "datetime": "2026-12-31T15:10:15+09:00"
+   "title": "3대 지수 나흘 연속 하락 마감…나스닥 0.96%↓ [뉴욕증시 브리핑]",
+   "press": "한국경제",
+   "url": "https://n.news.naver.com/mnews/article/015/0005372127",
+   "datetime": "2027-01-01T07:52:10+09:00"
   },
   {
-   "title": "반도체에 울고 웃은 코스피…9000피 환희는 너무 짧았다",
-   "press": "헤럴드경제",
-   "url": "https://n.news.naver.com/mnews/article/016/0002743844",
-   "datetime": "2026-12-31T11:10:13+09:00"
-  },
-  {
-   "title": "외국인 순매도·사이드카·서킷브레이커…역대급 롤러코스피 만들었다[숫자로 본 2026 코스피]",
+   "title": "올해 한국 증시를 가를 변수는…반도체 쥐고 코스닥 보라[주末머니]",
    "press": "아시아경제",
-   "url": "https://n.news.naver.com/mnews/article/277/0005862903",
-   "datetime": "2026-12-31T09:07:37+09:00"
+   "url": "https://n.news.naver.com/mnews/article/277/0005863267",
+   "datetime": "2027-01-01T07:45:00+09:00"
+  },
+  {
+   "title": "새해 달라지는 증시 룰… 상폐 기준 개편·코스닥 승강제·배당 세제 손질",
+   "press": "조선비즈",
+   "url": "https://n.news.naver.com/mnews/article/366/0001215212",
+   "datetime": "2027-01-01T06:01:35+09:00"
   }
  ],
  "summary": {
@@ -138,7 +138,7 @@
   "네이버 금융 공개 데이터를 정리한 참고 자료이며 투자 추천이 아닙니다."
  ],
  "conditionTables": {
-  "asOf": "2026-12-31T20:09:45+09:00",
+  "asOf": "2027-01-01T16:50:57+09:00",
   "date": "2026-12-30",
   "universe": "코스피·코스닥 거래대금·시가총액·상승률·급등·체결강도 상위 종목 (ETF·ETN·스팩·우선주 제외)",
   "excluded": "ETF·ETN·스팩·우선주 제외",
@@ -649,10 +649,10 @@
       "prevClose": 176200,
       "signalDate": "2026-12-30",
       "news": {
-       "title": "이재상 하이브 대표, 美 버라이어티 '영향력 있는 경영진 121인' 2년 연...",
-       "url": "https://n.news.naver.com/mnews/article/014/0005627452",
-       "date": "2026-12-31T20:07:00+09:00",
-       "source": "파이낸셜뉴스"
+       "title": "BTS 소속사 하이브, '백상'·'골든디스크' 주관사까지 품나",
+       "url": "https://n.news.naver.com/mnews/article/119/0003173062",
+       "date": "2026-12-31T23:50:00+09:00",
+       "source": "데일리안"
       }
      },
      {
@@ -705,10 +705,10 @@
       "prevClose": 89100,
       "signalDate": "2026-12-30",
       "news": {
-       "title": "5조원 돌파·신약 확보·공장 가동…K-바이오 5개사, 올해 약속 대부분...",
-       "url": "https://n.news.naver.com/mnews/article/016/0002743813",
-       "date": "2026-12-31T10:27:00+09:00",
-       "source": "헤럴드경제"
+       "title": "K바이오, 새해 벽두 샌프란시스코행… JP모건서 ‘빅딜’ 타진",
+       "url": "https://n.news.naver.com/mnews/article/366/0001215221",
+       "date": "2027-01-01T06:02:00+09:00",
+       "source": "조선비즈"
       }
      },
      {
@@ -1125,9 +1125,9 @@
       "prevClose": 91000,
       "signalDate": "2026-12-30",
       "news": {
-       "title": "與도 네이버-두나무 결합 불허 비판…박민규 “혁신성장 발목 잡는 결...",
-       "url": "https://n.news.naver.com/mnews/article/016/0002744082",
-       "date": "2026-12-31T19:35:00+09:00",
+       "title": "SM 팔고 5270억 ‘현금 부자’된 이수만…청담동 접수하나, 새 사옥 짓...",
+       "url": "https://n.news.naver.com/mnews/article/016/0002744214",
+       "date": "2027-01-01T13:45:00+09:00",
        "source": "헤럴드경제"
       }
      },
@@ -1401,10 +1401,10 @@
       "signalCount": 1,
       "lastSignalTime": "13:00",
       "news": {
-       "title": "5조원 돌파·신약 확보·공장 가동…K-바이오 5개사, 올해 약속 대부분...",
-       "url": "https://n.news.naver.com/mnews/article/016/0002743813",
-       "date": "2026-12-31T10:27:00+09:00",
-       "source": "헤럴드경제"
+       "title": "K바이오, 새해 벽두 샌프란시스코행… JP모건서 ‘빅딜’ 타진",
+       "url": "https://n.news.naver.com/mnews/article/366/0001215221",
+       "date": "2027-01-01T06:02:00+09:00",
+       "source": "조선비즈"
       }
      },
      {
@@ -1671,9 +1671,9 @@
       "signalCount": 1,
       "lastSignalTime": "12:55",
       "news": {
-       "title": "말보다 성과로 증명했다…GC메디아이·소마젠·이엔셀 ↑[바이오맥짚...",
-       "url": "https://n.news.naver.com/mnews/article/018/0006427372",
-       "date": "2026-12-18T07:22:00+09:00",
+       "title": "삼성바이오, 임단협 가결에 안도 랠리…이엔셀은 EN001 기술이전 기대...",
+       "url": "https://n.news.naver.com/mnews/article/018/0006433631",
+       "date": "2027-01-01T07:32:00+09:00",
        "source": "이데일리"
       }
      },
@@ -2976,10 +2976,10 @@
     "2,000억↑ 51회"
    ],
    "news": {
-    "title": "전기차 호황 때 손잡았는데…북미서 홀로서기 나선 K배터리 3사",
-    "url": "https://n.news.naver.com/mnews/article/119/0003172833",
-    "date": "2026-12-31T12:03:00+09:00",
-    "source": "데일리안"
+    "title": "[뚫는AI 막는AI] ① 제조업 해킹 공포…반도체 공장 멈추면 시간당 1천...",
+    "url": "https://n.news.naver.com/mnews/article/001/0016530950",
+    "date": "2027-01-01T07:13:00+09:00",
+    "source": "연합뉴스"
    }
   },
   {
@@ -3098,10 +3098,10 @@
     "2,000억↑ 49회"
    ],
    "news": {
-    "title": "[여기는 포항] 포항 흥해 이인지구 도시개발사업 종료 연장 외",
-    "url": "https://n.news.naver.com/mnews/article/056/0012323951",
-    "date": "2026-12-31T19:27:00+09:00",
-    "source": "KBS"
+    "title": "삼전닉스 물린 개미들…“새해 1월 저평가주 반등” 20년 데이터 나왔...",
+    "url": "https://n.news.naver.com/mnews/article/030/0003502894",
+    "date": "2027-01-01T15:40:00+09:00",
+    "source": "전자신문"
    }
   },
   {
@@ -5297,10 +5297,10 @@
     "주봉↑"
    ],
    "news": {
-    "title": "이재상 하이브 대표, 美 버라이어티 '영향력 있는 경영진 121인' 2년 연...",
-    "url": "https://n.news.naver.com/mnews/article/014/0005627452",
-    "date": "2026-12-31T20:07:00+09:00",
-    "source": "파이낸셜뉴스"
+    "title": "BTS 소속사 하이브, '백상'·'골든디스크' 주관사까지 품나",
+    "url": "https://n.news.naver.com/mnews/article/119/0003173062",
+    "date": "2026-12-31T23:50:00+09:00",
+    "source": "데일리안"
    }
   },
   {
@@ -15423,9 +15423,9 @@
     "주봉↑"
    ],
    "news": {
-    "title": "말보다 성과로 증명했다…GC메디아이·소마젠·이엔셀 ↑[바이오맥짚...",
-    "url": "https://n.news.naver.com/mnews/article/018/0006427372",
-    "date": "2026-12-18T07:22:00+09:00",
+    "title": "삼성바이오, 임단협 가결에 안도 랠리…이엔셀은 EN001 기술이전 기대...",
+    "url": "https://n.news.naver.com/mnews/article/018/0006433631",
+    "date": "2027-01-01T07:32:00+09:00",
     "source": "이데일리"
    }
   },
@@ -25018,10 +25018,10 @@
    "earlyEntry": false,
    "naverUrl": "https://m.stock.naver.com/domestic/stock/207940/total",
    "news": {
-    "title": "[초기술강국 α 알파코리아] AI가 세포 관리, 로봇이 시료 운송 … 삼...",
-    "url": "https://n.news.naver.com/mnews/article/009/0005785457",
-    "date": "2026-12-31T17:15:00+09:00",
-    "source": "매일경제"
+    "title": "[미리보는 제약바이오]K바이오, 수출 넘어 현지 생산 시대",
+    "url": "https://n.news.naver.com/mnews/article/648/0000053940",
+    "date": "2027-01-01T08:00:00+09:00",
+    "source": "비즈워치"
    }
   },
   {
@@ -25305,10 +25305,10 @@
    "earlyEntry": false,
    "naverUrl": "https://m.stock.naver.com/domestic/stock/352820/total",
    "news": {
-    "title": "이재상 하이브 대표, 美 버라이어티 '영향력 있는 경영진 121인' 2년 연...",
-    "url": "https://n.news.naver.com/mnews/article/014/0005627452",
-    "date": "2026-12-31T20:07:00+09:00",
-    "source": "파이낸셜뉴스"
+    "title": "BTS 소속사 하이브, '백상'·'골든디스크' 주관사까지 품나",
+    "url": "https://n.news.naver.com/mnews/article/119/0003173062",
+    "date": "2026-12-31T23:50:00+09:00",
+    "source": "데일리안"
    }
   },
   {
@@ -26044,7 +26044,7 @@
   }
  ],
  "surgeMeta": {
-  "asOf": "2026-12-31T20:09:45+09:00",
+  "asOf": "2027-01-01T16:50:57+09:00",
   "marketStatus": "CLOSE",
   "universe": 293,
   "pagesPerMarket": 2,
